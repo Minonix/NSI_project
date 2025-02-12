@@ -1,12 +1,25 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { InitGameService } from './init-game/init-game.service';
+import { InitGameComponent } from './init-game/init-game.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule, InitGameComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'question-reponse';
+  isModalVisible: boolean = false;
+  modalContent: string = '';
+
+  constructor(private initGameService: InitGameService) {
+    this.initGameService.isVisible$.subscribe(visible => this.isModalVisible = visible);
+    this.initGameService.content$.subscribe(content => this.modalContent = content);
+  }
+
+  openModal(content: string) {
+    this.initGameService.show(content);
+  }
 }
