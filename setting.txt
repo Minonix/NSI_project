@@ -1,1 +1,62 @@
-test
+liste des extensions du programme dans l'environnement virtuel:
+fastapi
+openai
+uvicorn
+django
+djangorestframework
+django-ninja
+python-dotenv
+pip install fastapi openai uvicorn django djangorestframework django-ninja python-dotenv
+ia utilisé: google studio (si google studio ne marche pas utiliser mistral)
+attention ne pas utiliser chatgpt, ça coute de l'argent
+organisation des différentes fonctions:
+faire en POO
+
+class Main:
+sert à lancer les autres classes
+Question (Représente une question du quiz)
+Attributs :
+
+id (int) : Identifiant unique de la question
+texte (str) : Texte de la question
+choix (list[str]) : Liste des choix possibles
+reponse (str) : Réponse correcte
+difficulte (str) : Niveau de difficulté
+2. Joueur (Représente un joueur)
+Attributs :
+
+id (int) : Identifiant du joueur
+nom (str) : Nom du joueur
+score (int) : Score actuel
+Méthodes :
+
+ajouter_points(points: int) -> None : Ajoute des points au score
+3. Partie (Gère une session de jeu)
+Attributs :
+
+id (int) : Identifiant de la partie
+joueurs (list[Joueur]) : Liste des joueurs
+questions (list[Question]) : Liste des questions
+question_actuelle (int) : Index de la question en cours
+Méthodes :
+
+ajouter_joueur(joueur: Joueur) -> None
+demarrer_partie() -> None
+poser_question() -> Question
+verifier_reponse(joueur: Joueur, reponse: str) -> bool
+4. IA (Gère l’IA pour générer des questions et analyser les réponses)
+Attributs :
+
+modele (str) : Modèle OpenAI utilisé (ex: "gpt-4")
+Méthodes :
+
+generer_question(theme: str, difficulte: str) -> Question
+analyser_reponse(question: Question, reponse: str) -> bool
+5. API (Gère les endpoints pour l’application)
+Méthodes :
+
+get_questions(n: int) -> list[Question] : Récupère des questions via l’IA ou une base de données
+ajouter_joueur(nom: str) -> Joueur
+demarrer_partie() -> Partie
+envoyer_reponse(joueur_id: int, question_id: int, reponse: str) -> dict
+obtenir_scores() -> dict
