@@ -9,19 +9,10 @@ api_key = os.getenv("API_KEY")
 
 print(f"Ma clé API est : {api_key}")
 
+from google import genai
 
-from openai import OpenAI
-
-client = OpenAI(
-  api_key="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"
+client = genai.Client(api_key=api_key)
+response = client.models.generate_content(
+    model="gemini-2.0-flash", contents="peux tu me dire en français si c'est bien ici l'endroit où on doit te parler ?"
 )
-
-completion = client.chat.completions.create(
-  model="gpt-4o-mini",
-  store=True,
-  messages=[
-    {"role": "user", "content": "write a haiku about ai"}
-  ]
-)
-
-print(completion.choices[0].message)
+print(response.text)
