@@ -2,12 +2,9 @@ liste des extensions du programme dans l'environnement virtuel:
 fastapi
 genai
 uvicorn
-django
-djangorestframework
-django-ninja
+flask
 python-dotenv
-re
-pip install fastapi uvicorn django djangorestframework django-ninja python-dotenv re
+pip install fastapi uvicorn python-dotenv flask
 pip install -q -U google-genai
 ia utilisé: google studio (si google studio ne marche pas utiliser mistral)
 attention ne pas utiliser chatgpt, ça coute de l'argent
