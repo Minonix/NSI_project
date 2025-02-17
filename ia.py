@@ -77,21 +77,56 @@ class ia:
         str
             The generated question and its answer, or None if an error occurs.
         """
-        theme = input("Enter the theme: ")
-        difficulty = input("Enter the difficulty level (1-4): ")
-        prompt = f"You are an educational question generator. Create a question on the following theme: {theme}. The questions should be adapted to a difficulty level of [1-4], where 1 is easy and 4 is very difficult. Make sure the questions are varied and cover different aspects of the theme. The information should be verifiable from reliable sources, but should not be explicitly cited in the question. Theme: {theme} Difficulty Level: {difficulty} I want you to return only the question and the answer."
+        theme = input("Entrer le thème: ")
+        difficulty = input("Entrer le niveau de difficulté (1-4): ")
+        prompt = f"Vous êtes un générateur de questions pédagogiques. Créez une question sur le thème suivant : {theme}. Les questions doivent être adaptées à un niveau de difficulté de [1-4], où 1 signifie facile et 4 très difficile. Assurez-vous que les questions sont variées et couvrent différents aspects du thème. Les informations doivent être vérifiables à partir de sources fiables, mais ne doivent pas être explicitement citées dans la question. Thème : {theme} Niveau de difficulté : {difficulty} Je veux que vous renvoyiez uniquement la question et la réponse. tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse."
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt
             )
             response_text = response.candidates[0].content.parts[0].text
+            response_text = response_text.split("\-*-/")
+            self.history.append({"prompt": prompt, "response": response_text})
+            print(response_text[0])
+            answer = input("votre reponse: ")
+            self.answer(answer)
+            return response_text
+        except Exception as e:
+            print(f"An error occurred in generate_text: {e}")
+            return None
+
+    def next_question(self):
+        prompt = f"Donne moi une question similaire à celle-ci en veillant à ce quelles soient différentes: {self.history['response']}, tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. veille à ce que les questions et les réponses que tu donnes soient correctes et vérifiables. "
+        try:
+            response = self.client.models.generate_content(
+                model=self.model, contents=prompt)
+            response_text = response.candidates[0].content.parts[0].text
+            response_text = response_text.split("\-*-/")
+            self.history.append({"prompt": prompt, "response": response_text})
+            print(response_text[0])
+            rep = input("votre reponse: ")
+            print(rep)
+            self.answer(rep)
+            return response_text
+        except Exception as e:
+            print(f"An error occurred in next_question: {e}")
+            return None
+
+    def answer(self, answer):
+        prompt = f"Est-ce que la réponse suivante est correcte: {answer} par rapport à la question {self.history[-1]["reponse"][0]} et ta reponse {self.history[-1]["reponse"][1]}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. "
+        try:
+            response = self.client.models.generate_content(
+                model=self.model, contents=prompt)
+            response_text = response.candidates[0].content.parts[0].text
+            response_text = response_text.split("\-*-/")
             self.history.append({"prompt": prompt, "response": response_text})
             return response_text
         except Exception as e:
-            print(f"An error occurred: {e}")
-            return None
+            print(f"An error occurred in answer: {e}")
 
 
 
 premier_test = ia("gemini-2.0-flash")
 print(premier_test.generate_text())
+# print(premier_test.get_history())
+# print(premier_test.next_question())
