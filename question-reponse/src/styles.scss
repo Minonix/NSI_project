@@ -1,1 +1,23 @@
 /* You can add global styles to this file, and also import other style files */
+/* SCSS RGB */
+$rich-black: rgba(13, 27, 42, 1);
+$space-cadet: rgba(26, 26, 64, 1);
+$marian-blue: rgba(30, 58, 138, 1);
+$azure: rgba(0, 123, 255, 1);
+$vivid-sky-blue: rgba(34, 211, 238, 1);
+$charcoal: rgba(55, 65, 81, 1);
+$rich-black-2: rgba(0, 8, 20, 1);
+$silver: rgba(176, 176, 176, 1);
+$antiflash-white: rgba(243, 244, 246, 1);
+  
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: $space-cadet;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}

@@ -1,12 +1,12 @@
+import { WinCreationGameComponent } from './win-creation-game/win-creation-game.component';
+import { WinCreationGameService } from './win-creation-game/win-creation-game.service';
 import { Component } from '@angular/core';
-import { InitGameService } from './init-game/init-game.service';
-import { InitGameComponent } from './init-game/init-game.component';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, InitGameComponent],
+  imports: [CommonModule, WinCreationGameComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
@@ -14,12 +14,11 @@ export class AppComponent {
   isModalVisible: boolean = false;
   modalContent: string = '';
 
-  constructor(private initGameService: InitGameService) {
-    this.initGameService.isVisible$.subscribe(visible => this.isModalVisible = visible);
-    this.initGameService.content$.subscribe(content => this.modalContent = content);
+  constructor(private WinCreationGameService: WinCreationGameService) {
+    this.WinCreationGameService.isVisible$.subscribe(visible => this.isModalVisible = visible);
   }
-
-  openModal(content: string) {
-    this.initGameService.show(content);
+  
+  openModalCreationGame() {
+    this.WinCreationGameService.show();
   }
-}
+}   

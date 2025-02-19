@@ -4,12 +4,12 @@
   </header>
   <main>
     <p>Testez vos connaissances sur divers sujets et amusez-vous !</p>
-    <button class="btn" (click)="openModal('<h1>Contenu pour Commencer le jeu</h1>')">Commencer le jeu</button>
+    <button class="create_lobby btn" (click)="openModalCreationGame()">Créer une partie</button>
     <p></p>
-    <button class="create_lobby btn" (click)="openModal('Contenu pour Créer une partie')">Créer une partie</button>
+    <button class="btn" (click)="openModalCreationGame()">rejoindre une partie</button>
   </main>
   <footer>
     <p>&copy; 2025 Jeu de Culture Générale. Tous droits réservés.</p>
   </footer>
-  <app-init-game [isVisible]="isModalVisible" [content]="modalContent"></app-init-game>
+  <app-win-creation-game [isVisible]="isModalVisible"></app-win-creation-game>
 </div>
