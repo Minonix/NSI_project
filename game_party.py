@@ -1,3 +1,4 @@
+
 class party:
     """
     Represents a party with an ID, a list of players, and a question.
@@ -32,3 +33,12 @@ class party:
         """
         self.players.append(player)
         return self.players
+    
+    def close_party(self):
+        """
+        Closes the party.
+        Returns:
+            str: A message indicating that the party has been closed.
+        """
+        self.players.clear()
+        return "La partie est terminée"

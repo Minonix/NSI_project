@@ -32,3 +32,8 @@ class player:
         """
         self.score += point
         return self.score
+    
+    def answer(self):
+        answer = input("votre réponse : ")
+        return answer
+        

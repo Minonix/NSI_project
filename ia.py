@@ -88,9 +88,7 @@ class ia:
             response_text = response_text.split("\-*-/")
             self.history.append({"prompt": prompt, "response": response_text})
             print(response_text[0])
-            answer = input("votre reponse: ")
-            self.answer(answer)
-            return response_text
+            return response_text[1]
         except Exception as e:
             print(f"An error occurred in generate_text: {e}")
             return None
@@ -104,23 +102,21 @@ class ia:
             response_text = response_text.split("\-*-/")
             self.history.append({"prompt": prompt, "response": response_text})
             print(response_text[0])
-            rep = input("votre reponse: ")
-            print(rep)
-            self.answer(rep)
-            return response_text
+            return response_text[1]
         except Exception as e:
             print(f"An error occurred in next_question: {e}")
             return None
 
-    def answer(self, answer):
-        prompt = f"Est-ce que la réponse suivante est correcte: {answer} par rapport à la question {self.history[-1]["reponse"][0]} et ta reponse {self.history[-1]["reponse"][1]}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. "
+    def answer(self):
+        answer = input("votre réponse : ")
+        prompt = f"Est-ce que la réponse suivante est correcte: {answer} par rapport à la question {self.history[-1]["response"][0]} et ta reponse {self.history[-1]["response"][1]}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. "
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt)
             response_text = response.candidates[0].content.parts[0].text
             response_text = response_text.split("\-*-/")
             self.history.append({"prompt": prompt, "response": response_text})
-            return response_text
+            return 0
         except Exception as e:
             print(f"An error occurred in answer: {e}")
 
