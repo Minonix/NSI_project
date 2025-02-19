@@ -1,4 +1,4 @@
-
+from player import player
 class party:
     """
     Represents a party with an ID, a list of players, and a question.
@@ -8,7 +8,7 @@ class party:
         players (list): A list of players in the party.
         questions (str): The question associated with the party.
     """
-    def __init__(self, id, players: list, question):
+    def __init__(self, id_party, player):
         """
         Initializes a new instance of the party class.
 
@@ -17,9 +17,8 @@ class party:
             players (list): A list of players in the party.
             question (str): The question associated with the party.
         """
-        self.id = id
-        self.players = players
-        self.questions = question
+        self.id_party = id_party
+        self.players = self.players.add_players(player)
 
     def add_players(self, player):
         """
@@ -31,6 +30,7 @@ class party:
         Returns:
             list: The updated list of players in the party.
         """
+        
         self.players.append(player)
         return self.players
     
@@ -41,4 +41,4 @@ class party:
             str: A message indicating that the party has been closed.
         """
         self.players.clear()
-        return "La partie est terminée"
+        return "The game is over"

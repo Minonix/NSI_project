@@ -22,9 +22,10 @@ class ia:
     """
 
     def __init__(self, model):
+        test = {"prompt": "ne pas prendre en compte ce dictionnaire", "response": "ne pas prendre en compte ce dictionnaire"}
         self.model = model
         self.client = self._initialize_client()
-        self.history = []
+        self.history = [test]
 
     def _initialize_client(self):
         """
@@ -109,14 +110,14 @@ class ia:
 
     def answer(self):
         answer = input("votre réponse : ")
-        prompt = f"Est-ce que la réponse suivante est correcte: {answer} par rapport à la question {self.history[-1]["response"][0]} et ta reponse {self.history[-1]["response"][1]}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. "
+        prompt = f"Est-ce que la réponse suivante est correcte: {answer} par rapport à la question {self.history[-1]["response"]} et ta reponse {self.history[-1]["response"]}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. revoie moi uniquement la note sur 4"
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt)
             response_text = response.candidates[0].content.parts[0].text
             response_text = response_text.split("\-*-/")
             self.history.append({"prompt": prompt, "response": response_text})
-            return 0
+            return response_text[1]
         except Exception as e:
             print(f"An error occurred in answer: {e}")
 
@@ -126,3 +127,4 @@ premier_test = ia("gemini-2.0-flash")
 print(premier_test.generate_text())
 # print(premier_test.get_history())
 # print(premier_test.next_question())
+# print(premier_test.answer())
