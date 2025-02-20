@@ -1,6 +1,12 @@
 <div class="modal" *ngIf="isVisible">
     <div class="modal-content">
       <span class="close" (click)="closeModal()">&times;</span>
-      <p>test </p>
+      <h1 class="title">Création de la partie</h1>
+      <form (ngSubmit)="createGame()">
+        <label for="gameName">choisissez un thème : </label>
+        <input type="text" id="gameTheme" name="gameTheme" required>
+        <p></p>
+        <button type="submit">Créer</button>
+      </form>
     </div>
 </div>
