@@ -1,6 +1,7 @@
 <div class="modal" *ngIf="isVisible">
-    <div class="modal-content">
-      <span class="close" (click)="closeModal()">&times;</span>
+  <div class="modal-content">
+    <span class="close" (click)="closeModal()">&times;</span>
+    <div [class.transparent]="isTransparent">
       <h1 class="title">Création de la partie</h1>
       <form (ngSubmit)="createGame()">
         <label for="gameName">choisissez un thème : </label>
@@ -8,5 +9,9 @@
         <p></p>
         <button type="submit">Créer</button>
       </form>
+      <!-- Assurez-vous que le bouton est en dehors du formulaire -->
+      <button (click)="toggleTransparency()">Toggle Transparency</button>
     </div>
+    <div class="modal-backdrop" [class.inv-transparent]="invTransparent" class="inv-transparent">Reussi</div>
+  </div>
 </div>

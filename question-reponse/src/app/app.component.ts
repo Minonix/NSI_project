@@ -21,4 +21,5 @@ export class AppComponent {
   openModalCreationGame() {
     this.WinCreationGameService.show();
   }
-}   
+}
+   
