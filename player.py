@@ -1,3 +1,5 @@
+import sqlite3
+
 class player:
     """
     Represents a player with an ID, name, and score.
@@ -19,6 +21,8 @@ class player:
         self.id = id
         self.name = name
         self.score = score
+        self.my_connexion = sqlite3.connect("log.db")
+        self.cursor = self.my_connexion.cursor()
 
     def add_point(self, point):
         """
@@ -31,5 +35,8 @@ class player:
             int: The updated score of the player.
         """
         self.score += point
+        request = f"UPDATE player SET score = {self.score} WHERE id = {self.id}"
+        self.cursor.execute(request)
+        self.my_connexion.commit()
         return self.score
         

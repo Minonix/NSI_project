@@ -1,28 +1,40 @@
 from player import player
 from ia import ia
+from player import player
 from game_party import party
+import sqlite3
+
 
 class main:
-    def __init__(self, id, players, questions):
-        self.party = None
-        self.ai = self.ai.IA("gemini-2.0-flash")
+    def __init__(self):
+        self.ai = self.IA("gemini-2.0-flash")
         self.state = "in game"
+        self.my_connexion = sqlite3.connect("log.db")
+        self.cursor = self.my_connexion.cursor()
         
     def IA(self, model):
         self.ai = ia(model)
         return self.ai
-        
-    def create_party(self, id, players, questions):
-        self.party = party(id, players, questions)
-        return self.party
-
-    def add_player(self, player):
-        self.party.add_player(player)
-        return self.players
+    
+    def add_player(self, name, score, ip):
+        request = "CREATE TABLE IF NOT EXISTS players (ip PRIMARY KEY, name TEXT, score INTEGER)"
+        self.cursor.execute(request)
+        request = "INSERT INTO players (ip, name, score) VALUES (?, ?, ?)"
+        self.cursor.execute(request, (ip, name, score))
+        self.my_connexion.commit()
+    
+    def close_party(self):
+        self.state = True
+        return self.state
     
     def cession(self):
         while self.state == "in game":
-            if self.party.close_party():
-                self.state = "game over"
+            if self.state != "in game":
+                self.state = "game over"      
                 return "The game is over"
-            
+
+test = main()
+# print(test.cession())
+# test.add_player("test", 0, "127.0.0.1")
+p1 = player("127.0.0.1" , "test", 0)
+print(p1.add_point(10))

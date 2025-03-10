@@ -64,7 +64,7 @@ class ia:
         """
         return self.client
 
-    def generate_text(self):
+    def generate_text(self, theme, difficulty):
         """
         Generates a educational question based on the given theme and difficulty level.
 
@@ -78,8 +78,6 @@ class ia:
         str
             The generated question and its answer, or None if an error occurs.
         """
-        theme = input("Entrer le thème: ")
-        difficulty = input("Entrer le niveau de difficulté (1-4): ")
         prompt = f"Vous êtes un générateur de questions pédagogiques. Créez une question sur le thème suivant : {theme}. Les questions doivent être adaptées à un niveau de difficulté de [1-4], où 1 signifie facile et 4 très difficile. Assurez-vous que les questions sont variées et couvrent différents aspects du thème. Les informations doivent être vérifiables à partir de sources fiables, mais ne doivent pas être explicitement citées dans la question. Thème : {theme} Niveau de difficulté : {difficulty} Je veux que vous renvoyiez uniquement la question et la réponse. tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse."
         try:
             response = self.client.models.generate_content(
@@ -95,7 +93,7 @@ class ia:
             return None
 
     def next_question(self):
-        prompt = f"Donne moi une question similaire à celle-ci en veillant à ce quelles soient différentes: {self.history['response']}, tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. veille à ce que les questions et les réponses que tu donnes soient correctes et vérifiables. "
+        prompt = f"Donne moi une question similaire à celle-ci en veillant à ce quelles soient différentes: {self.history[-1]['response']}, tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. veille à ce que les questions et les réponses que tu donnes soient correctes et vérifiables. "
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt)
@@ -108,9 +106,8 @@ class ia:
             print(f"An error occurred in next_question: {e}")
             return None
 
-    def answer(self):
-        answer = input("votre réponse : ")
-        prompt = f"Est-ce que la réponse suivante est correcte: {answer} par rapport à la question {self.history[-1]["response"]} et ta reponse {self.history[-1]["response"]}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. revoie moi uniquement la note sur 4"
+    def answer(self, answer):
+        prompt = f"Est-ce que la réponse suivante est correcte: {answer} par rapport à la question {self.history[-1]["response"]} et ta reponse {self.history[-1]["response"]}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. revoie moi uniquement la note sur 4 uniquement"
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt)
@@ -124,7 +121,7 @@ class ia:
 
 
 premier_test = ia("gemini-2.0-flash")
-print(premier_test.generate_text())
+# print(premier_test.generate_text())
 # print(premier_test.get_history())
 # print(premier_test.next_question())
 # print(premier_test.answer())
