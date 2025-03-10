@@ -1,0 +1,47 @@
+
+menu choix host partie/connect #voir avec clements
+
+si host :
+    lance serveur + client
+    affiche code serveur
+    
+sinon
+    client
+    
+    
+fonction Host :
+    start un serveur :
+        >>>server = Server(22222) #cree obj serveur
+        >>>server.start() # demare le listener (gere les messages recus)
+        
+    creer une file pour stocker les donnees recues
+    boucle (jusqua la fin du jeu):
+        si file vide : 
+            >>>if server.hasRecievedNewData():
+            ajoute a file la liste renvoyer par server.getRecievedData() /!\ le fichier stockant les données est vidé
+        sinon :
+        pour chaque message (de la liste ajouter a la file ["ip : msg", "ip : msg", ect...])
+        
+            message.split(":")
+            
+            check si l'utilisateur est deja co #si son ip est deja dans la base de donné
+          
+            si non :
+                ajouter le joueur a la base de donnée
+                    # le message ressemblera a  ip : nom_utilisateur
+                puis envoyer 1ere question : 
+                    >>> server.boardcastMessageToClient(message, ip)
+                    
+            si oui :
+                envoyer message a chat gpt
+                recup la reponse
+                ajouter points
+                envoyer question suivante (server.boardcastMessageToClient(message, ip)
+             
+            
+        
+        
+        
+        
+            
+        
