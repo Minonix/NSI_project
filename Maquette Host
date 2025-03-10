@@ -14,6 +14,8 @@ fonction Host :
         >>>server = Server(22222) #cree obj serveur
         >>>server.start() # demare le listener (gere les messages recus)
         
+        afficher qqlpart le code de connection : server.getLanConnectionCode()
+        
     creer une file pour stocker les donnees recues
     boucle (jusqua la fin du jeu):
         si file vide : 
