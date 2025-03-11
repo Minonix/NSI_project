@@ -1,6 +1,7 @@
 import os
 from google import genai
 from dotenv import load_dotenv
+import sqlite3
 
 class ia:
     """
@@ -22,10 +23,11 @@ class ia:
     """
 
     def __init__(self, model):
-        test = {"prompt": "ne pas prendre en compte ce dictionnaire", "response": "ne pas prendre en compte ce dictionnaire"}
         self.model = model
         self.client = self._initialize_client()
-        self.history = [test]
+        self.my_connexion = sqlite3.connect("log.db")
+        self.cursor = self.my_connexion.cursor()
+        self.create_history_table_db()
 
     def _initialize_client(self):
         """
@@ -42,27 +44,12 @@ class ia:
             raise ValueError("API key not found. Please check your .env file.")
         return genai.Client(api_key=api_key)
 
-    def get_history(self):
-        """
-        Returns the history of prompts and responses.
-
-        Returns
-        -------
-        list
-            A list of dictionaries containing the prompts and responses.
-        """
-        return self.history
-
-    def get_client(self):
-        """
-        Returns the client instance.
-
-        Returns
-        -------
-        genai.Client
-            The client instance.
-        """
-        return self.client
+    def create_history_table_db(self):
+        request = "CREATE TABLE IF NOT EXISTS question_history (prompt TEXT, response TEXT)"
+        self.cursor.execute(request)
+        # request = "CREATE TABLE IF NOT EXISTS prompt_history (prompt TEXT, response TEXT)"
+        # self.cursor.execute(request)
+        self.my_connexion.commit()
 
     def generate_text(self, theme, difficulty):
         """
@@ -85,22 +72,33 @@ class ia:
             )
             response_text = response.candidates[0].content.parts[0].text
             response_text = response_text.split("\-*-/")
-            self.history.append({"prompt": prompt, "response": response_text})
-            print(response_text[0])
-            return response_text[1]
+            request = f"INSERT INTO question_history (prompt, response) VALUES (?,?)"
+            self.cursor.execute(request, (prompt, response_text[0]))
+            self.my_connexion.commit()
+            return response_text[0]
         except Exception as e:
             print(f"An error occurred in generate_text: {e}")
             return None
 
     def next_question(self):
-        prompt = f"Donne moi une question similaire à celle-ci en veillant à ce quelles soient différentes: {self.history[-1]['response']}, tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. veille à ce que les questions et les réponses que tu donnes soient correctes et vérifiables. "
+        request = f"SELECT * FROM question_history"
+        self.cursor.execute(request)
+        test = self.cursor.fetchone()[1]
+        print(test)
+        
+        
+        
+        
+        
+        prompt = f"Donne moi une question similaire à celle-ci en veillant à ce quelles soient différentes: {"self.history[-1]['response']"}, tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. veille à ce que les questions et les réponses que tu donnes soient correctes et vérifiables. "
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt)
             response_text = response.candidates[0].content.parts[0].text
             response_text = response_text.split("\-*-/")
-            self.history.append({"prompt": prompt, "response": response_text})
-            print(response_text[0])
+            request = f"INSERT INTO question_history (prompt, response) VALUES (?,?)"
+            self.cursor.execute(request, (prompt, response_text[0]))
+            self.my_connexion.commit()
             return response_text[1]
         except Exception as e:
             print(f"An error occurred in next_question: {e}")
@@ -121,7 +119,7 @@ class ia:
 
 
 premier_test = ia("gemini-2.0-flash")
-# print(premier_test.generate_text())
+# print(premier_test.generate_text("premiere guerre mondiale", "1"))
 # print(premier_test.get_history())
-# print(premier_test.next_question())
-# print(premier_test.answer())
+print(premier_test.next_question())
+# print(premier_test.answer("test"))
