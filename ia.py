@@ -22,12 +22,14 @@ class ia:
         Returns the client instance.
     """
 
-    def __init__(self, model):
+    def __init__(self, model, theme, difficulty):
         self.model = model
         self.client = self._initialize_client()
         self.my_connexion = sqlite3.connect("log.db")
         self.cursor = self.my_connexion.cursor()
         self.create_history_table_db()
+        self.theme = theme
+        self.difficulty = difficulty
 
     def _initialize_client(self):
         """
@@ -45,13 +47,13 @@ class ia:
         return genai.Client(api_key=api_key)
 
     def create_history_table_db(self):
-        request = "CREATE TABLE IF NOT EXISTS question_history (prompt TEXT, response TEXT)"
+        request = "CREATE TABLE IF NOT EXISTS question_history (id INTEGER PRIMARY KEY AUTOINCREMENT, question TEXT, answer TEXT)"
         self.cursor.execute(request)
-        # request = "CREATE TABLE IF NOT EXISTS prompt_history (prompt TEXT, response TEXT)"
-        # self.cursor.execute(request)
+        request = "CREATE TABLE IF NOT EXISTS prompt_history (id INTEGER PRIMARY KEY AUTOINCREMENT, prompt TEXT, response TEXT)"
+        self.cursor.execute(request)
         self.my_connexion.commit()
 
-    def generate_text(self, theme, difficulty):
+    def generate_text(self):
         """
         Generates a educational question based on the given theme and difficulty level.
 
@@ -65,15 +67,15 @@ class ia:
         str
             The generated question and its answer, or None if an error occurs.
         """
-        prompt = f"Vous êtes un générateur de questions pédagogiques. Créez une question sur le thème suivant : {theme}. Les questions doivent être adaptées à un niveau de difficulté de [1-4], où 1 signifie facile et 4 très difficile. Assurez-vous que les questions sont variées et couvrent différents aspects du thème. Les informations doivent être vérifiables à partir de sources fiables, mais ne doivent pas être explicitement citées dans la question. Thème : {theme} Niveau de difficulté : {difficulty} Je veux que vous renvoyiez uniquement la question et la réponse. tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse."
+        prompt = f"Vous êtes un générateur de questions pédagogiques. Créez une question sur le thème suivant : {self.theme}. Les questions doivent être adaptées à un niveau de difficulté de [1-4], où 1 signifie facile et 4 très difficile. Assurez-vous que les questions sont variées et couvrent différents aspects du thème. Les informations doivent être vérifiables à partir de sources fiables, mais ne doivent pas être explicitement citées dans la question. Thème : {self.theme} Niveau de difficulté : {self.difficulty} Je veux que vous renvoyiez uniquement la question et la réponse. tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse."
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt
             )
             response_text = response.candidates[0].content.parts[0].text
             response_text = response_text.split("\-*-/")
-            request = f"INSERT INTO question_history (prompt, response) VALUES (?,?)"
-            self.cursor.execute(request, (prompt, response_text[0]))
+            request = f"INSERT INTO question_history (question, answer) VALUES (?,?)"
+            self.cursor.execute(request, (response_text[0], response_text[1]))
             self.my_connexion.commit()
             return response_text[0]
         except Exception as e:
@@ -81,45 +83,46 @@ class ia:
             return None
 
     def next_question(self):
-        request = f"SELECT * FROM question_history"
+        request = f"SELECT MAX(id) FROM question_history"
         self.cursor.execute(request)
-        test = self.cursor.fetchone()[1]
+        test = self.cursor.fetchone()[0]
         print(test)
         
         
         
         
         
-        prompt = f"Donne moi une question similaire à celle-ci en veillant à ce quelles soient différentes: {"self.history[-1]['response']"}, tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. veille à ce que les questions et les réponses que tu donnes soient correctes et vérifiables. "
+        prompt = f"Donne moi une question similaire à celle-ci en veillant à ce quelles soient différentes: {"self.history[-1]['response']"} toujours sur le thème: {self.theme} et de difficulté: {self.difficulty}, tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. veille à ce que les questions et les réponses que tu donnes soient correctes et vérifiables. "
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt)
             response_text = response.candidates[0].content.parts[0].text
             response_text = response_text.split("\-*-/")
-            request = f"INSERT INTO question_history (prompt, response) VALUES (?,?)"
+            request = f"INSERT INTO prompt_history (prompt, response) VALUES (?,?)"
             self.cursor.execute(request, (prompt, response_text[0]))
+            request = f"INSERT INTO question_history (question, answer) VALUES (?,?)"
+            self.cursor.execute(request, (response_text[1], response_text[2]))
             self.my_connexion.commit()
-            return response_text[1]
+            # response_text[1]
+            return
         except Exception as e:
             print(f"An error occurred in next_question: {e}")
             return None
 
     def answer(self, answer):
-        prompt = f"Est-ce que la réponse suivante est correcte: {answer} par rapport à la question {self.history[-1]["response"]} et ta reponse {self.history[-1]["response"]}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. revoie moi uniquement la note sur 4 uniquement"
+        prompt = f"Est-ce que la réponse suivante est correcte: {answer} par rapport à la question {"self.history[-1][""response""]"} et ta reponse {self.history[-1]["response"]}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. revoie moi uniquement la note sur 4 uniquement"
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt)
             response_text = response.candidates[0].content.parts[0].text
             response_text = response_text.split("\-*-/")
-            self.history.append({"prompt": prompt, "response": response_text})
             return response_text[1]
         except Exception as e:
             print(f"An error occurred in answer: {e}")
 
 
 
-premier_test = ia("gemini-2.0-flash")
-# print(premier_test.generate_text("premiere guerre mondiale", "1"))
-# print(premier_test.get_history())
+premier_test = ia("gemini-2.0-flash", "premiere guerre mondiale", "1")
+# print(premier_test.generate_text())
 print(premier_test.next_question())
 # print(premier_test.answer("test"))
