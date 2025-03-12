@@ -2,17 +2,17 @@
   <div class="modal-content">
     <span class="close" (click)="closeModal()">&times;</span>
     <h1 class="title">Création de la partie</h1>
-    <form #form="ngForm" (ngSubmit)="createGame()">
+    <form (ngSubmit)="createGame()">
       <label for="gameTheme">Choisissez un thème : </label>
       <input type="text" id="gameTheme" name="gameTheme" required ngModel>
-      
+
       <p></p>
 
       <label for="gameName">Choisissez votre pseudo : </label>
       <input type="text" id="gameName" name="gameName" required ngModel>
       <p></p>
 
-      <button type="submit" [disabled]="!isTransparent">Création de la partie</button>
+      <button type="submit">Création de la partie</button>
     </form>
   </div>
 </div>
