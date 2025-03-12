@@ -17,9 +17,8 @@ export class AppComponent {
   constructor(private WinCreationGameService: WinCreationGameService) {
     this.WinCreationGameService.isVisible$.subscribe(visible => this.isModalVisible = visible);
   }
-  
+
   openModalCreationGame() {
     this.WinCreationGameService.show();
   }
 }
-   
