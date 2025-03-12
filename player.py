@@ -18,7 +18,7 @@ class player:
             name (str): The name of the player.
             score (int, optional): The initial score of the player. Defaults to 0.
         """
-        self.id = id
+        self.ip = id
         self.name = name
         self.score = score
         self.my_connexion = sqlite3.connect("log.db")
@@ -34,8 +34,11 @@ class player:
         Returns:
             int: The updated score of the player.
         """
+        request = f"""SELECT score FROM players WHERE ip = "{self.ip}";"""
+        self.cursor.execute(request)
+        self.score = self.cursor.fetchone()[0]
         self.score += point
-        request = f"""UPDATE player SET score = {self.score} WHERE id = {self.id};"""
+        request = f"""UPDATE players SET score = {self.score} WHERE ip = "{self.ip}";"""
         self.cursor.execute(request)
         self.my_connexion.commit()
         return self.score
