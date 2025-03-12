@@ -2,7 +2,7 @@ import os
 from google import genai
 from dotenv import load_dotenv
 import sqlite3
-from player import player
+from player import *
 
 
 diff = "1"
@@ -120,23 +120,20 @@ class ia:
             print(f"An error occurred in next_question: {e}")
             return None
 
-    def answer(self, answer):
+    def answer(self, answer, ip_player):
         request = f"SELECT question FROM question_history WHERE id = (SELECT MAX(id) FROM question_history)"
         self.cursor.execute(request)
         question = self.cursor.fetchone()[0]
         request = f"SELECT answer FROM question_history WHERE id = (SELECT MAX(id) FROM question_history)"
         self.cursor.execute(request)
         ans = self.cursor.fetchone()[0]
-        
-        
-        
         prompt = f"Est-ce que la réponse suivante est correcte: {answer}. par rapport à la question : {question} et ta reponse correct: {ans}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. revoie moi uniquement la note sur 4 uniquement où 4 est la meilleure note et 0 la pire. revoie moi uniquement la note."
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt)
             response_text = response.candidates[0].content.parts[0].text
             response_text = response_text.split("\-*-/")
-            return self.add_point(response_text[0])
+            return add_point(response_text[0], ip_player)
         except Exception as e:
             print(f"An error occurred in answer: {e}")
 
@@ -145,4 +142,4 @@ class ia:
 premier_test = ia("gemini-2.0-flash", theme, diff)
 # print(premier_test.generate_text())
 # print(premier_test.next_question())
-print(premier_test.answer("triple Entente"))
+print(premier_test.answer("triple Entente", "127.0.0.1"))

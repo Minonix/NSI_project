@@ -1,5 +1,7 @@
 import sqlite3
 
+my_connexion = sqlite3.connect("log.db")
+cursor = my_connexion.cursor()
 class player:
     """
     Represents a player with an ID, name, and score.
@@ -24,22 +26,25 @@ class player:
         self.my_connexion = sqlite3.connect("log.db")
         self.cursor = self.my_connexion.cursor()
 
-    def add_point(self, point):
-        """
-        Adds a specified number of points to the player's score.
+def add_point(point, ip):
+    score = 0
+    """
+    Adds a specified number of points to the player's score.
 
-        Args:
-            point (int): The number of points to add to the player's score.
+    Args:
+        point (int): The number of points to add to the player's score.
 
-        Returns:
-            int: The updated score of the player.
-        """
-        request = f"""SELECT score FROM players WHERE ip = "{self.ip}";"""
-        self.cursor.execute(request)
-        self.score = self.cursor.fetchone()[0]
-        self.score += point
-        request = f"""UPDATE players SET score = {self.score} WHERE ip = "{self.ip}";"""
-        self.cursor.execute(request)
-        self.my_connexion.commit()
-        return self.score
+    Returns:
+        int: The updated score of the player.
+    """
+    point = point.replace("\n", "")
+    point = int(point)
+    request = f"""SELECT score FROM players WHERE ip = "{ip}";"""
+    cursor.execute(request)
+    score = cursor.fetchone()[0]
+    score += point
+    request = f"""UPDATE players SET score = {score} WHERE ip = "{ip}";"""
+    cursor.execute(request)
+    my_connexion.commit()
+    return score
         

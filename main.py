@@ -1,7 +1,5 @@
-from player import player
 from ia import *
-from player import player
-from game_party import party
+from player import *
 import sqlite3
 
 
