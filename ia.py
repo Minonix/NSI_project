@@ -91,14 +91,19 @@ class ia:
             return None
 
     def next_question(self):
+        """
+        Generates a new question similar to the last one in the history.
+
+        This method retrieves the last question from the question history, prompts the AI model to generate a similar question,
+        and then stores the new question and its answer in the database.
+
+        Returns
+        -------
+        None
+        """
         request = f"SELECT question FROM question_history WHERE id = (SELECT MAX(id) FROM question_history)"
         self.cursor.execute(request)
         last_question = self.cursor.fetchall()
-        
-        
-        
-        
-        
         prompt = f"Donne moi une question similaire à celle-ci en veillant à ce quelles soient différentes: {last_question} toujours sur le thème: {self.theme} et de difficulté: {self.difficulty}, tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. veille à ce que les questions et les réponses que tu donnes soient correctes et vérifiables. je veux uniquement la question et sa réponse, rien d'autre de ta part: de la forme question \-*-/ réponse. "
         try:
             response = self.client.models.generate_content(
@@ -121,6 +126,21 @@ class ia:
             return None
 
     def answer(self, answer, ip_player):
+        """
+        Evaluates the given answer against the last question in the history.
+
+        Parameters
+        ----------
+        answer : str
+            The answer provided by the user.
+        ip_player : str
+            The IP address of the player.
+
+        Returns
+        -------
+        str
+            The evaluation score out of 4, where 4 is the highest score and 0 is the lowest.
+        """
         request = f"SELECT question FROM question_history WHERE id = (SELECT MAX(id) FROM question_history)"
         self.cursor.execute(request)
         question = self.cursor.fetchone()[0]

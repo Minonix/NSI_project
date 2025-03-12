@@ -27,16 +27,20 @@ class player:
         self.cursor = self.my_connexion.cursor()
 
 def add_point(point, ip):
-    score = 0
     """
-    Adds a specified number of points to the player's score.
+    Adds a specified number of points to a player's score.
 
     Args:
-        point (int): The number of points to add to the player's score.
+        point (str): The number of points to add, as a string. It will be converted to an integer.
+        ip (str): The unique identifier for the player.
 
     Returns:
         int: The updated score of the player.
+
+    Raises:
+        ValueError: If the point value cannot be converted to an integer.
     """
+    score = 0
     point = point.replace("\n", "")
     point = int(point)
     request = f"""SELECT score FROM players WHERE ip = "{ip}";"""
