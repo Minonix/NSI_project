@@ -1,19 +1,19 @@
 from player import player
-from ia import ia
+from ia import *
 from player import player
 from game_party import party
 import sqlite3
 
 
 class main:
-    def __init__(self):
-        self.ai = self.IA("gemini-2.0-flash")
+    def __init__(self, difficulty, thema):
+        self.ai = self.IA("gemini-2.0-flash", difficulty, thema)
         self.state = "in game"
         self.my_connexion = sqlite3.connect("log.db")
         self.cursor = self.my_connexion.cursor()
         
-    def IA(self, model):
-        self.ai = ia(model)
+    def IA(self, model, difficulty, thema):
+        self.ai = ia(model, difficulty, thema)
         return self.ai
     
     def add_player(self, name, score, ip):
@@ -33,7 +33,7 @@ class main:
                 self.state = "game over"      
                 return "The game is over"
 
-test = main()
+test = main(diff, theme)
 # print(test.cession())
 # test.add_player("test", 0, "127.0.0.1")
 p1 = player("127.0.0.1" , "test", 0)

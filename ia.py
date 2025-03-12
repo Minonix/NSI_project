@@ -2,6 +2,14 @@ import os
 from google import genai
 from dotenv import load_dotenv
 import sqlite3
+from player import player
+
+
+diff = "1"
+theme = "premiere guerre mondiale"
+
+
+
 
 class ia:
     """
@@ -83,25 +91,28 @@ class ia:
             return None
 
     def next_question(self):
-        request = f"SELECT MAX(id) FROM question_history"
+        request = f"SELECT question FROM question_history WHERE id = (SELECT MAX(id) FROM question_history)"
         self.cursor.execute(request)
-        test = self.cursor.fetchone()[0]
-        print(test)
+        last_question = self.cursor.fetchall()
         
         
         
         
         
-        prompt = f"Donne moi une question similaire à celle-ci en veillant à ce quelles soient différentes: {"self.history[-1]['response']"} toujours sur le thème: {self.theme} et de difficulté: {self.difficulty}, tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. veille à ce que les questions et les réponses que tu donnes soient correctes et vérifiables. "
+        prompt = f"Donne moi une question similaire à celle-ci en veillant à ce quelles soient différentes: {last_question} toujours sur le thème: {self.theme} et de difficulté: {self.difficulty}, tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. veille à ce que les questions et les réponses que tu donnes soient correctes et vérifiables. je veux uniquement la question et sa réponse, rien d'autre de ta part: de la forme question \-*-/ réponse. "
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt)
             response_text = response.candidates[0].content.parts[0].text
             response_text = response_text.split("\-*-/")
+            response_text[0] = response_text[0].replace("\n", "")
+            response_text[1] = response_text[1].replace("\n", "")
+            print(response_text[0])
+            print(response_text[1])
             request = f"INSERT INTO prompt_history (prompt, response) VALUES (?,?)"
             self.cursor.execute(request, (prompt, response_text[0]))
             request = f"INSERT INTO question_history (question, answer) VALUES (?,?)"
-            self.cursor.execute(request, (response_text[1], response_text[2]))
+            self.cursor.execute(request, (response_text[0], response_text[1]))
             self.my_connexion.commit()
             # response_text[1]
             return
@@ -110,19 +121,28 @@ class ia:
             return None
 
     def answer(self, answer):
-        prompt = f"Est-ce que la réponse suivante est correcte: {answer} par rapport à la question {"self.history[-1][""response""]"} et ta reponse {self.history[-1]["response"]}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. revoie moi uniquement la note sur 4 uniquement"
+        request = f"SELECT question FROM question_history WHERE id = (SELECT MAX(id) FROM question_history)"
+        self.cursor.execute(request)
+        question = self.cursor.fetchone()[0]
+        request = f"SELECT answer FROM question_history WHERE id = (SELECT MAX(id) FROM question_history)"
+        self.cursor.execute(request)
+        ans = self.cursor.fetchone()[0]
+        
+        
+        
+        prompt = f"Est-ce que la réponse suivante est correcte: {answer}. par rapport à la question : {question} et ta reponse correct: {ans}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. revoie moi uniquement la note sur 4 uniquement où 4 est la meilleure note et 0 la pire. revoie moi uniquement la note."
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt)
             response_text = response.candidates[0].content.parts[0].text
             response_text = response_text.split("\-*-/")
-            return response_text[1]
+            return self.add_point(response_text[0])
         except Exception as e:
             print(f"An error occurred in answer: {e}")
 
 
 
-premier_test = ia("gemini-2.0-flash", "premiere guerre mondiale", "1")
+premier_test = ia("gemini-2.0-flash", theme, diff)
 # print(premier_test.generate_text())
-print(premier_test.next_question())
-# print(premier_test.answer("test"))
+# print(premier_test.next_question())
+print(premier_test.answer("triple Entente"))

@@ -35,7 +35,7 @@ class player:
             int: The updated score of the player.
         """
         self.score += point
-        request = f"UPDATE player SET score = {self.score} WHERE id = {self.id}"
+        request = f"""UPDATE player SET score = {self.score} WHERE id = {self.id};"""
         self.cursor.execute(request)
         self.my_connexion.commit()
         return self.score
