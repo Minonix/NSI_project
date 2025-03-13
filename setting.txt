@@ -7,6 +7,7 @@ python-dotenv
 pip install fastapi uvicorn python-dotenv flask
 pip install -q -U google-genai
 ia utilisé: google studio (si google studio ne marche pas utiliser mistral)
+
 attention ne pas utiliser chatgpt, ça coute de l'argent
 utiliser gemini à la place
 
@@ -23,25 +24,17 @@ texte (str) : Texte de la question
 choix (list[str]) : Liste des choix possibles
 reponse (str) : Réponse correcte
 difficulte (str) : Niveau de difficulté
+
+
+ajouter_joueur(joueur: Joueur) -> None
 2. Joueur (Représente un joueur)
 Attributs :
 
 id (int) : Identifiant du joueur
 nom (str) : Nom du joueur
 score (int) : Score actuel
-Méthodes :
 
 ajouter_points(points: int) -> None : Ajoute des points au score
-3. Partie (Gère une session de jeu)
-Attributs :
-
-id (int) : Identifiant de la partie
-joueurs (list[Joueur]) : Liste des joueurs
-questions (list[Question]) : Liste des questions
-question_actuelle (int) : Index de la question en cours
-Méthodes :
-
-ajouter_joueur(joueur: Joueur) -> None
 demarrer_partie() -> None
 poser_question() -> Question
 verifier_reponse(joueur: Joueur, reponse: str) -> bool
@@ -53,11 +46,3 @@ Méthodes :
 
 generer_question(theme: str, difficulte: str) -> Question
 analyser_reponse(question: Question, reponse: str) -> bool
-5. API (Gère les endpoints pour l’application)
-Méthodes :
-
-get_questions(n: int) -> list[Question] : Récupère des questions via l’IA ou une base de données
-ajouter_joueur(nom: str) -> Joueur
-demarrer_partie() -> Partie
-envoyer_reponse(joueur_id: int, question_id: int, reponse: str) -> dict
-obtenir_scores() -> dict
