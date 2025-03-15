@@ -45,7 +45,7 @@ class main:
         self.ai = ia(model, difficulty, thema)
         return self.ai
     
-    def add_player(self, name, score, ip):
+    def add_player(self, name, ip):
         """
         Adds a new player to the database.
 
@@ -57,6 +57,7 @@ class main:
         Returns:
         None
         """
+        score = 0
         # Create the players table if it does not exist
         request = "CREATE TABLE IF NOT EXISTS players (ip PRIMARY KEY, name TEXT, score INTEGER)"
         self.cursor.execute(request)
@@ -102,10 +103,10 @@ class main:
                 # Return a message indicating that the game is over
                 return "The game is over"
 
-test = main(diff, theme)
+# test = main(diff, theme)
 # print(test.cession())
-# test.add_player("test", 0, "127.0.0.1")
-p1 = player("127.0.0.1" , "test", 0)
-p2 = player("127.0.0.2" , "test", 0)
-print(add_point(11,"127.0.0.1"))
+# test.add_player("test", "127.0.0.1")
+# p1 = player("127.0.0.1" , "test", 0)
+# p2 = player("127.0.0.2" , "test", 0)
+# print(add_point(11,"127.0.0.1"))
 # print(add_point(10))

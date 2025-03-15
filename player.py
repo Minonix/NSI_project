@@ -11,7 +11,7 @@ class player:
         name (str): The name of the player.
         score (int): The score of the player, default is 0.
     """
-    def __init__(self, id, name, score=0):
+    def __init__(self, id, name):
         """
         Initializes a new player with the given ID, name, and score.
 
@@ -22,7 +22,7 @@ class player:
         """
         self.ip = id
         self.name = name
-        self.score = score
+        self.score = 0
         self.my_connexion = sqlite3.connect("log.db")
         self.cursor = self.my_connexion.cursor()
 
