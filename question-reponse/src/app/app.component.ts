@@ -1,5 +1,5 @@
-import { WinCreationGameComponent } from './win-creation-game/win-creation-game.component';
-import { WinCreationGameService } from './win-creation-game/win-creation-game.service';
+import { WinCreationGameComponent } from './acceuil/win-creation-game/win-creation-game.component';
+import { WinCreationGameService } from './acceuil/win-creation-game/win-creation-game.service';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
