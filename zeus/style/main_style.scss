@@ -7,11 +7,17 @@ body   {
 
     header {
         background-color: rgb(177, 157, 197);
-        padding: 10px;
+        // padding: 10px;
         text-align: center;
         font-size: 20px;
         font-weight: bold;
         color: white;
+
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
 
         .container_lunch {
             display: flex;
@@ -19,12 +25,13 @@ body   {
             align-items: center;
             
             margin: 0 auto;
-            width: 80%;
+            width: 80vw;
+            height: 85vh;
 
             background-color:black;
             border-radius: 10px;
             padding: 10px;
-            border: $vivid-sky-blue;  
+            border: solid 2px white;  
         }
     }
 }
