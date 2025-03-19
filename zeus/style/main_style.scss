@@ -1,17 +1,28 @@
 @import "../../palette.scss" (implicitly);
 
+$backround-all : black;
+$backround-header : rgb(177, 157, 197);
+
+
+$color-text-1 : white;
+
+
+
+//TODO: continuer de faire des variable pour les couleurs et les tailles de texte
+
+
 body   {
     margin: 0;
     padding: 0;
-    background-color: rgb(177, 157, 197);
+    background-color: $backround-all;
 
     header {
-        background-color: rgb(177, 157, 197);
+        background-color: $backround-header;
         // padding: 10px;
         text-align: center;
         font-size: 20px;
         font-weight: bold;
-        color: white;
+        color: $color-text-1;
 
         height: 100vh;
         display: flex;
@@ -19,19 +30,63 @@ body   {
         justify-content: center;
         align-items: center;
 
+        
         .container_lunch {
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             
             margin: 0 auto;
             width: 80vw;
             height: 85vh;
+            
+            background-color:rgb(212, 212, 212);
+            // background-image: url("../src/img/fond-ecrant-temps.jpg");
+            // background-attachment: fixed;
+            // background-size: cover;
+            // background-position: center;
+            // background-repeat: no-repeat;
 
-            background-color:black;
             border-radius: 10px;
             padding: 10px;
-            border: solid 2px white;  
+            border: solid 2px white;
+
+            h1 {
+                font-size: 50px;
+                margin: 0;
+                text-shadow: 5px 5px 5px rgba(0, 0, 0, 0.5);
+            }
+
+            .btn {
+                background-color: white;
+                color: black;
+                border: none;
+                padding: 10px 20px;
+                text-align: center;
+                text-decoration: none;
+                display: inline-block;
+                font-size: 16px;
+                margin: 10px 2px;
+                cursor: pointer;
+                border-radius: 5px;
+
+                &:hover {
+                    background-color: rgb(177, 157, 197);
+                    color: white;
+                    box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.5);
+                    transition: all 0.3s ;
+                    -webkit-transition: all 0.3s ;
+                    -moz-transition: all 0.3s ;
+                    -ms-transition: all 0.3s ;
+                    -o-transition: all 0.3s ;
+                }
+                transition: all 0.3s;
+                -webkit-transition: all 0.3s;
+                -moz-transition: all 0.3s;
+                -ms-transition: all 0.3s;
+                -o-transition: all 0.3s;
+            }
         }
     }
 }
