@@ -8,12 +8,55 @@
     <link rel="stylesheet" href="style/main_style.css">
 </head>
 <body>
+    
     <nav></nav>
     <header>
         <div class="container flex  container_lunch">
             <h1>Bienvenue sur le site de Zeus</h1>
-            <button id="btn_lunch" class="btn_lunch btn">Lunch</button>
-            <button id="btn_host" class="btn_host btn">Host</button>
+            <button id="btn_lunch btn" class="btn_lunch btn">Lunch</button>
+            <button id="btn_host btn" class="btn_host btn">Host</button>
+        </div>
+
+        <div class="container-join-game">
+            <h1>Rejoindre une partie</h1>
+
+            <form action="" onsubmit="join_game(); return false;">
+            <label for="input_join_game">Code de la partie</label>
+            <input type="text" id="code" placeholder="Code de la partie" required>
+
+            <label for="input_join_game">Pseudo</label>
+            <input type="text" id="name" placeholder="Pseudo" required>
+
+            <button id="btn_join_game" class="btn_join_game btn">Join</button>
+            </form>
+        </div>
+        
+        <div class="container-host-game">
+            <h1>Création de la partie</h1>
+
+            <p class="code_game-texte">Code de la partie</p>
+            <!-- ajouter le code de la partie en haut a gauche (par exemple)  -->
+
+            <form action="" onsubmit="create_game(); return false;">
+
+            <label for="input_host_game">Pseudo</label>
+            <input type="text" id="name" placeholder="Pseudo" required>
+
+            <label for="input_host_game">Thème</label>
+            <input type="text" id="theme" placeholder="Histoire, science..." required>
+
+            <label for="input_host_game">Nombre de question (min 5)</label>
+            <input type="number" id="nb_question" placeholder="Nombre de question" min="5" max="100" required>
+
+            <label for="input_host_game">Difficulté</label>
+            <select name="difficulte" id="difficulte">
+                <option value="facile">Facile</option>
+                <option value="moyen">Moyen</option>
+                <option value="difficile">Difficile</option>
+            </select>
+
+            <button id="btn_host_game" class="btn_host_game btn">Create</button>
+            </form>
         </div>
     </header>
     <main>
@@ -179,5 +222,8 @@
         Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nobis, recusandae corrupti consequuntur officia tempora voluptatibus rem aliquid omnis. Iure voluptatum atque architecto labore nihil suscipit vitae maiores nemo necessitatibus fugiat.
     
     </main>
+    <footer>
+        <p>&copy; 2025 Jeu de Culture Générale. Tous droits réservés.</p>
+    </footer>
 </body>
 </html>
