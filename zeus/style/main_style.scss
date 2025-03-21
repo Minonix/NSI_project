@@ -1,26 +1,10 @@
 @import "../../palette.scss" (implicitly);
 
-$backround-all : black;
-$backround-header : rgb(177, 157, 197);
-$backround-container : rgb(212, 212, 212);
-$color-border : rgb(238, 238, 238);
-$color-back-btn-first : rgb(255, 255, 255);
 
-$color-text-1 : white;
-$color-text-2 : black;
-
-$color-shadow-1 : black;
-
-//TODO: continuer de faire des variable pour les couleurs et les tailles de texte
-
-
-body   {
+body {
     margin: 0;
     padding: 0;
     background-color: $backround-all;
-    
-
-
 
     header {
         background-color: $backround-header;
@@ -56,117 +40,43 @@ body   {
             font-size: 16px;
             margin: 10px 2px;
             cursor: pointer;
-            border-radius: 5px; 
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); 
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 
             &:hover {
                 background-color: $backround-header;
                 color: $color-text-1;
                 box-shadow: 10px 10px 10px $color-shadow-1;
-                transition: all 0.5s ;
-                -webkit-transition: all 0.5s ;
-                -moz-transition: all 0.5s ;
-                -ms-transition: all 0.5s ;
-                -o-transition: all 0.5s ;
-}
+                transition: all 0.5s;
+                -webkit-transition: all 0.5s;
+                -moz-transition: all 0.5s;
+                -ms-transition: all 0.5s;
+                -o-transition: all 0.5s;
+            }
             transition: all 0.5s;
             -webkit-transition: all 0.5s;
             -moz-transition: all 0.5s;
             -ms-transition: all 0.5s;
             -o-transition: all 0.5s;
         }
-        
-        .container_lunch {
-            display: none; //! a cchanger
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            
-            margin: 0 auto;
-            width: 80vw;
-            height: 85vh;
-            
-            background-color:$backround-container;
-            // background-image: url("../src/img/fond-ecrant-temps.jpg");
-            // background-attachment: fixed;
-            // background-size: cover;
-            // background-position: center;
-            // background-repeat: no-repeat;
 
-            border-radius: 10px;
-            padding: 10px;
-            border: solid 2px $color-border;
+        // .container_lunch {}
 
-        }
+        // .container-join-game {}
 
-        .container-join-game{
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            
-            margin: 0 auto;
-            width: 80vw;
-            height: 85vh;
-            
-            background-color:$backround-container;
-            // background-image: url("../src/img/fond-ecrant-temps.jpg");
-            // background-attachment: fixed;
-            // background-size: cover;
-            // background-position: center;
-            // background-repeat: no-repeat;
+        // .container-host-game {}
 
-            border-radius: 10px;
-            padding: 10px;
-            border: solid 2px $color-border;
-
-            form {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                width: 100%;
-                height: 100%;
-                justify-content:center;
-
-                input{
-                    margin-bottom: 6vh;
-                    // width: 100%; // Largeur de l'input
-                    padding: 10px; // Espacement interne
-                    margin: 10px 0; // Espacement externe
-                    border: 2px solid $color-border; // Bordure
-                    border-radius: 5px; // Coins arrondis
-                    font-size: 16px; // Taille de la police
-                    color: $color-text-2; // Couleur du texte
-                    background-color: $color-back-btn-first; // Couleur de fond
-                    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); // Ombre portée
-                    transition: border-color 0.3s, box-shadow 0.3s; // Transition pour les effets de survol
-
-                    &:focus {
-                        border-color: $backround-header; // Couleur de la bordure au focus
-                        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); // Ombre portée au focus
-                        outline: none; // Supprime le contour par défaut
-                    }
-
-                    &::placeholder {
-                        color: $color-text-2; // Couleur du placeholder
-                        opacity: 0.6; // Opacité du placeholder
-                    }
-                }
-            }
-        }
-
-        .container-host-game{
+        .container {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            
+
             margin: 0 auto;
             width: 80vw;
             height: 85vh;
-            
-            background-color:$backround-container;
+
+            background-color: $backround-container;
             // background-image: url("../src/img/fond-ecrant-temps.jpg");
             // background-attachment: fixed;
             // background-size: cover;
@@ -177,7 +87,7 @@ body   {
             padding: 10px;
             border: solid 2px $color-border;
 
-            .code_game-texte{
+            .code_game-texte {
                 font-size: 1em;
                 color: $color-text-2;
                 margin-bottom: 20px;
@@ -196,9 +106,9 @@ body   {
                 justify-content: center;
                 width: 100%;
                 height: 100%;
-                justify-content:center;
+                justify-content: center;
 
-                input{
+                input {
                     margin-bottom: 6vh;
                     // width: 100%; // Largeur de l'input
                     padding: 10px; // Espacement interne
@@ -212,7 +122,9 @@ body   {
                     appearance: none; // Supprime l'apparence par défaut du navigateur
                     -webkit-appearance: none; // Supprime l'apparence par défaut du navigateur pour WebKit
                     -moz-appearance: none; // Supprime l'apparence par défaut du navigateur pour Mozilla
-                    transition: border-color 0.3s, box-shadow 0.3s; // Transition pour les effets de survol
+                    transition:
+                        border-color 0.3s,
+                        box-shadow 0.3s; // Transition pour les effets de survol
 
                     &:focus {
                         border-color: $backround-header; // Couleur de la bordure au focus
@@ -244,8 +156,10 @@ body   {
                     background-repeat: no-repeat; // Pas de répétition de l'image de fond
                     background-position: right 10px top 50%; // Position de l'image de fond
                     background-size: 16px 16px; // Taille de l'image de fond
-                    transition: border-color 0.3s, box-shadow 0.3s; // Transition pour les effets de survol
-                
+                    transition:
+                        border-color 0.3s,
+                        box-shadow 0.3s; // Transition pour les effets de survol
+
                     &:focus {
                         border-color: $backround-header; // Couleur de la bordure au focus
                         box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); // Ombre portée au focus
@@ -253,12 +167,38 @@ body   {
                     }
                 }
             }
+            transition: all 0.5s;
+            -webkit-transition: all 0.5s;
+            -moz-transition: all 0.5s;
+            -ms-transition: all 0.5s;
+            -o-transition: all 0.5s;
         }
     }
 }
 
-footer p {
-    font-size: 0.8em;
-    color: #777;
-    margin-top: 20px;
+
+.transition {
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    opacity: 1;
+    visibility: visible;
+    -webkit-transition: opacity 0.3s ease, visibility 0.3s ease;
+    -moz-transition: opacity 0.3s ease, visibility 0.3s ease;
+    -ms-transition: opacity 0.3s ease, visibility 0.3s ease;
+    -o-transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.transition-hidden {
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    -webkit-transition: opacity 0.3s ease, visibility 0.3s ease;
+    -moz-transition: opacity 0.3s ease, visibility 0.3s ease;
+    -ms-transition: opacity 0.3s ease, visibility 0.3s ease;
+    -o-transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.display-none {
+    visibility: hidden;
+    opacity: 0;
+    display: none !important;
 }
