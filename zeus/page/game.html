@@ -1,16 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="../style/game-style.scss">
-</head>
-<body>
+    <link rel="stylesheet" href="../style/game-style.css" />
+  </head>
+  <body>
     <nav></nav>
-    <main></main>
+    <main>
+      <div class="container">
+        <div class="nb_question">5</div>
+
+        <div class="container-question">Teste de question ?</div>
+
+        <div class="container-reponse">
+          <form action="" onsubmit="reponse(); return False;"></form>
+          <input
+            type="text"
+            name="reponse"
+            id="reponse"
+            placeholder="Votre réponse"
+          />
+          <button type="submit" class="btn_reponse">Valider</button>
+        </div>
+
+        <div class="points">
+          <p>Points : <span id="points">0</span></p>
+        </div>
+      </div>
+    </main>
     <footer>
-        <p>&copy; 2025 Jeu de Culture Générale. Tous droits réservés.</p>
+      <p>&copy; 2025 Jeu de Culture Générale. Tous droits réservés.</p>
     </footer>
-</body>
+  </body>
 </html>

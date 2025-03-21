@@ -97,4 +97,17 @@ function create_game() {
 
     // Rediriger vers la nouvelle page
     window.location.href = "page/game.html";
+
+    //TODO: suite de la logique pour la création et le hoste de la game
+
+}
+
+function join_game() {
+    const pseudo = document.getElementById("name").value;
+    const code = document.getElementById("code").value;
+
+    
+    sessionStorage.setItem("pseudo", pseudo);
+    sessionStorage.setItem("code", code);
+    //TODO: fonction pour rejoindre une partie
 }
