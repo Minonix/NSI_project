@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="../style/game-style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   </head>
   <body>
     <nav></nav>
@@ -12,17 +13,22 @@
       <div class="container">
         <div class="nb_question">5</div>
 
-        <div class="container-question">Teste de question ?</div>
+        <div class="container-question">
+          <div class="question">question du serveur Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident reiciendis aperiam deserunt officiis, dolor dolorum beatae hic ipsa dignissimos adipisci eveniet harum fuga dolore blanditiis voluptatibus optio aliquam, illum nostrum. </div>
 
-        <div class="container-reponse">
-          <form action="" onsubmit="reponse(); return False;"></form>
-          <input
-            type="text"
-            name="reponse"
-            id="reponse"
-            placeholder="Votre réponse"
-          />
-          <button type="submit" class="btn_reponse">Valider</button>
+          <div class="reponse">
+            <form action="" onsubmit="reponse(); return false;">
+              <input
+                type="text"
+                name="reponse"
+                id="reponse"
+                placeholder="Votre réponse"
+              />
+              <button type="submit" class="btn_reponse">
+                <i class="fas fa-paper-plane icon"></i>
+              </button>
+            </form>
+          </div>
         </div>
 
         <div class="points">
@@ -33,5 +39,6 @@
     <footer>
       <p>&copy; 2025 Jeu de Culture Générale. Tous droits réservés.</p>
     </footer>
+    <script src="../js/game.js"></script>
   </body>
 </html>
