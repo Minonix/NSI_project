@@ -15,8 +15,7 @@ def host_launch(question_amount):
         # print("fonction lancée")
         my_connexion = sqlite3.connect("log.db")
         my_cursor = my_connexion.cursor()
-        game = GameInit.GameInit(difficulty, theme) ## where do you give them ?  you might want to make a util function that give a random theme from a defined list
-                                              ## (not a class you already made things harder by doing almost anything with them)
+        game = GameInit.GameInit(difficulty, theme)
         # print("jeu lancé")
         premiere_question = game.ai.generate_text()
         # print("première question crée")
