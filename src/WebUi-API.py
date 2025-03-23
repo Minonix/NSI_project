@@ -2,6 +2,7 @@ from twisted_client import Client
 import threading
 from flask import Flask, request, jsonify
 import encoding
+import host as hst
 import twisted_server #replace this with the file with bastos server logic
 
 # GLOBALs
@@ -37,7 +38,7 @@ def api_host():
     thm = request.args.get("theme", "General")
 
     username = request.args.get("username", "USER")
-    threading.Thread(target=host.host_launch(num, dif, thm, PORT), daemon=True).start()
+    threading.Thread(target=hst.host_launch(num, dif, thm, PORT), daemon=True).start()
     threading.Thread(target=host, args=(username), daemon=True).start()
 
     return jsonify({"code":getLanConnectionCode()})
