@@ -15,7 +15,14 @@ def host_launch(question_amount, difficulty, theme, port):
         premiere_question = game.ai.generate_text()
         # print("première question crée")
         def create_questions_serie(n):
+
+            MAX = 20
+            MIN = 1
             n = n - 1
+
+            if n<MIN: n = MIN
+            if n>MAX: n = MAX
+
             for i in range(0, n):
                 game.ai.next_question()
 
