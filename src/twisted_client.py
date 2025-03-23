@@ -4,7 +4,7 @@ import threading
 
 
 tmp = None #used to send the username on first connection
-recievedDataFilePATHClient = "client/data.txt"
+recievedDataFilePATHClient = "client/data.tmp"
 
 class Client() :
     
@@ -15,6 +15,8 @@ class Client() :
         self.factory = self.Factory(name)
 
         # TODO clear datafile
+
+        tmp = self.getRecievedData()
 
     
     def connect(self) :

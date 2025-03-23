@@ -4,7 +4,7 @@ import urllib.request
 import threading
 import encoding
 
-recievedDataFilePATH = "server/data.txt"
+recievedDataFilePATH = "server/data.tmp"
 
 class Server():
     """
@@ -21,8 +21,8 @@ class Server():
         self.port = port
         self.factory = self.ClientFactory()
         self.factory.server_instance = self
-        
-        # TODO clear datafile
+
+        tmp = self.getRecievedData()
 
     
     # == Utils ==
