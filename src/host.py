@@ -4,7 +4,7 @@ import threading
 import twisted_server as TS
 from ia import *
 
-def host_launch(question_amount, difficulty, theme):
+def host_launch(question_amount, difficulty, theme, port):
 
     try:
         # print("fonction lancée")
@@ -23,16 +23,16 @@ def host_launch(question_amount, difficulty, theme):
         thread.start()
         # create_questions_serie(n)
         # print("demarrage du serveur")
-        server = TS.Server(22222)
+        server = TS.Server(port)
         server.start()
         print(server.getLanConnectionCode())
         verifier = True #lancement du serveur
         while verifier:
             # print("en attente de connexion")
             if server.hasRecievedNewData(): #si le serveur recoit des nouvelles données
-                data = server.getRecievedData()
-                print(data)
-                for data in data:
+                datalist = server.getRecievedData()
+                print(datalist)
+                for data in datalist:
                     lst = data.split(":") #créer une liste pour vérifier si il a pas de ":" en trop
                     if len(lst) >= 2: #si il y a un ":" en trop dans la liste on le rejoint le reste au message
                         msg = lst[1:]
@@ -41,10 +41,27 @@ def host_launch(question_amount, difficulty, theme):
                     my_cursor.execute("SELECT * FROM players WHERE ip = ?", (ip))
                     if my_cursor.fetchone() is None: #si l'ip n'est pas dans la base, l'ajouter et l'envoyer dans la cession de jeu
                         game.add_player(msg, ip)
-                        game.session(ip, premiere_question, server, question_amount) #envoyer le joueur dans la cession
+                        server.boardcastMessageToClient(message=game.ai.get_question(0), ip=ip)
 
                     ## TODO you have to manage other messages as well 
                     ## (note the answer or send the top 10 player like this : "username1: score_u1,username2, score_u2, ect...")
+                    else :
+                        my_cursor.execute("SELECT id_question FORM players WHERE ip = ?", (ip))
+                        id_q = my_cursor.fetchone()
+                        if  id_q >= question_amount:
+                            pass # leaderboard
+                            # TODO code a func to return the leaderboard
+
+                        else :
+                            game.ai.answer(msg ,ip, id_q) # send answer
+
+                            #get next question & change player id_question
+                            next_q = game.ai.get_question(id_q+1)
+                            my_cursor.execute("UPDATE players SET id_question = id_question + 1 WHERE ip = ?", (ip))
+
+                            server.boardcastMessageToClient(message=next_q, ip=ip)
+
+
                     
                     my_connexion.commit()
 

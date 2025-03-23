@@ -22,19 +22,22 @@ app = Flask(__name__)
 
 @app.route('/host')
 def api_host():
+    global PORT
     '''
     [Host a Game]
     start both client and server
 
     [args]
     username : The Username of the player
+    difficulty : The difficulty
+    theme : The Subject of the question
     '''
     num = request.args.get("number", "USER")
     dif = request.args.get("difficulty", "1")
     thm = request.args.get("theme", "General")
 
     username = request.args.get("username", "USER")
-    threading.Thread(target=host.host_launch(num, dif, thm), daemon=True).start()
+    threading.Thread(target=host.host_launch(num, dif, thm, PORT), daemon=True).start()
     threading.Thread(target=host, args=(username), daemon=True).start()
 
     return jsonify({"code":getLanConnectionCode()})

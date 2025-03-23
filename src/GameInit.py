@@ -59,50 +59,14 @@ class GameInit:
         """
         score = 0
         # Create the players table if it does not exist
-        request = "CREATE TABLE IF NOT EXISTS players (ip PRIMARY KEY, name TEXT, score INTEGER)"
+        request = "CREATE TABLE IF NOT EXISTS players (ip PRIMARY KEY, name TEXT, score INTEGER, id_question INTEGER)"
         self.cursor.execute(request)
 
         # Insert the new player's information into the players table
-        request = "INSERT INTO players (ip, name, score) VALUES (?, ?, ?)"
-        self.cursor.execute(request, (ip, name, score))
+        request = "INSERT INTO players (ip, name, score, id_question) VALUES (?, ?, ?, ?)"
+        self.cursor.execute(request, (ip, name, score, 0))
 
         # Commit the transaction to save the changes to the database
         self.my_connexion.commit()
     
-    def close_party(self):
-        """
-        Closes the game party and updates the game state.
 
-        This method sets the game state to True, indicating that the game party is closed.
-        It then returns the updated game state.
-
-        Returns:
-        bool: The updated game state, which is True indicating the game party is closed.
-        """
-        # Set the game state to True to indicate the game party is closed
-        self.state = True
-
-        # Return the updated game state
-        return self.state
-    
-    def session(self, ip_player, first_question, server, question_limite):
-        """
-        Continuously checks the game state and updates it when the game is over.
-
-        This method runs in a loop as long as the game state is "in game". If the game state changes,
-        it updates the state to "game over" and returns a message indicating that the game is over.
-
-        Returns:
-        str: A message indicating that the game is over.
-        """
-        round = 0
-        server.boardcastMessageToClient(first_question, ip_player)
-        while self.state == "in game":
-            if self.state != "in game" or round >= question_limite :
-                self.state = "game over"
-                return "The game is over"
-            ans = input("enter your answer: ")
-            self.ai.answer(ans, ip_player, round)
-            round += 1
-            server.boardcastMessageToClient(self.ai.new_question(round), ip_player)
-        return "The game is over"

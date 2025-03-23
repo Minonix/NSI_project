@@ -116,7 +116,7 @@ class ia:
             print(f"An error occurred in next_question: {e}")
             return None
     
-    def new_question(self, round_number):
+    def get_question(self, id):
         """
         Retrieves the question at the specified index from the database.
 
@@ -131,7 +131,7 @@ class ia:
             The question at the specified index.
         """
         request = f"SELECT question FROM question_history WHERE id = ?;"
-        self.cursor.execute(request, str(round_number))
+        self.cursor.execute(request, str(id))
         question = self.cursor.fetchone()[0]
         return question
 
