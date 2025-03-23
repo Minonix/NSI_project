@@ -69,7 +69,7 @@ def api_sendMessage():
     client_instance.broadcastMessage(msg)
 
 @app.route('/skip')
-def api_sendMessage():
+def api_skip():
      
     if client_instance==None: return jsonify({"status":"No Client"})
     client_instance.broadcastMessage("None")
@@ -90,7 +90,7 @@ def api_getLeaderboard():
     data = data.split(",")
     dico = {}
     for i in data:
-        dico.update(f"{i.split('/')[0]}", f"{i.split('/')[1].split(":")[0]} : {i.split('/')[1].split(":")[1]}")
+        dico.update(f"{i.split('/')[0]}", f"{i.split('/')[1].split(':')[0]} : {i.split('/')[1].split(':')[1]}")
     return jsonify(dico)
 
 # MISC
