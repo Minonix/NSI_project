@@ -29,9 +29,12 @@ def api_host():
     [args]
     username : The Username of the player
     '''
+    num = request.args.get("number", "USER")
+    dif = request.args.get("difficulty", "1")
+    thm = request.args.get("theme", "General")
 
     username = request.args.get("username", "USER")
-    threading.Thread(target=host.host_launch(10), daemon=True).start()
+    threading.Thread(target=host.host_launch(num, dif, thm), daemon=True).start()
     threading.Thread(target=host, args=(username), daemon=True).start()
 
     return jsonify({"code":getLanConnectionCode()})
@@ -61,6 +64,12 @@ def api_sendMessage():
 
     msg = request.args.get("msg")
     client_instance.broadcastMessage(msg)
+
+@app.route('/skip')
+def api_sendMessage():
+     
+    if client_instance==None: return jsonify({"status":"No Client"})
+    client_instance.broadcastMessage("None")
 
 @app.route('/waitForMessage')
 def api_getNewMessages():

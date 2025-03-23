@@ -4,12 +4,7 @@ import threading
 import twisted_server as TS
 from ia import *
 
-difficulty = "1"
-theme = "calcul mental"
-
-def host_launch(question_amount):
-
-    global difficulty, theme
+def host_launch(question_amount, difficulty, theme):
 
     try:
         # print("fonction lancée")
