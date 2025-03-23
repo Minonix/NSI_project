@@ -6,7 +6,6 @@ body {
     background-color: $backround-header;
 
     main {
-        background-color: $backround-header;
         text-align: center;
         font-size: 20px;
         font-weight: bold;
@@ -21,14 +20,10 @@ body {
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            margin: 0 auto;
-            width: 80vw;
-            height: 85vh;
-            background-color: $backround-container;
-            border-radius: 10px;
-            padding: 10px;
-            border: solid 2px $color-border;
-            
+            margin: 0;
+            width: 100vw;
+            height: 100vh;
+
             .code_game-texte {
                 font-size: 1em;
                 color: $color-text-2;
@@ -58,15 +53,17 @@ body {
                     border-radius: 5px;
                     font-size: 16px;
                     color: $color-text-2;
-                    background-color: $color-back-btn-first;
+                    background-color: $backround-container;
                     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
                     appearance: none;
                     -webkit-appearance: none;
                     -moz-appearance: none;
-                    transition: border-color 0.3s, box-shadow 0.3s;
+                    transition:
+                        border-color 0.3s,
+                        box-shadow 0.3s;
 
                     &:focus {
-                        border-color: $backround-header;
+                        border-color: $color-back-btn-second;
                         box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
                         outline: none;
                     }
@@ -94,7 +91,9 @@ body {
                     background-repeat: no-repeat;
                     background-position: right 10px top 50%;
                     background-size: 16px 16px;
-                    transition: border-color 0.3s, box-shadow 0.3s;
+                    transition:
+                        border-color 0.3s,
+                        box-shadow 0.3s;
 
                     &:focus {
                         border-color: $backround-header;
@@ -110,51 +109,16 @@ body {
             -o-transition: all 0.5s;
         }
 
-        .nb_question {
-            position: absolute;
-            top: 50vh;
-            left: 10vw;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            color: rgb(0, 0, 0);
-            border: 2px solid $color-border;
-            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
-            background-color: $color-back-btn-first;
-            transform: translate(-85%, -50%);
-            -webkit-transform: translate(-85%, -50%);
-            -moz-transform: translate(-85%, -50%);
-            -ms-transform: translate(-85%, -50%);
-            -o-transform: translate(-85%, -50%);
-            transition: all 0.5s;
-
-            &:hover {
-                background-color: $color-back-btn-second;
-                height: 100px;
-                width: 100px;
-                font-size: 36px;
-                transform: translateX(-70%) translateY(-50%);
-                -webkit-transform: translateX(-70%) translateY(-50%);
-                -moz-transform: translateX(-70%) translateY(-50%);
-                -ms-transform: translateX(-70%) translateY(-50%);
-                -o-transform: translateX(-70%) translateY(-50%);
-                transition: all 0.5s;
-            }
-        }
-
         .container-question {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             align-items: center;
-            justify-content: center;
+
             width: 100%;
-            height: 100%;
-            justify-content: center;
-            margin-top: 10vh;
+            // height: 100%;
+            justify-content: space-evenly;
+            // margin-top: 15vh;
+            margin-bottom: 5vh;
 
             .question {
                 display: flex;
@@ -164,12 +128,13 @@ body {
                 color: $color-text-2;
                 padding: 10px;
                 margin-bottom: 20px;
-                height: 20vh;
-                max-height: 40vh;
-                width: 40vw;
-                background-color: $color-back-btn-first;
-                border: 2px solid rgb(0, 0, 0);
-                box-shadow: 5px 5px 10px $color-shadow-1;
+                height: 35vh;
+                max-height: 60vh;
+                width: 50vw;
+                background-color: $backround-container;
+                border: 1px solid $color-border;
+                box-shadow: 2.5px 2.5px 5px $color-shadow-1;
+                text-shadow: 2px 2px 5px $color-shadow-2;
                 border-radius: 20px;
                 -webkit-border-radius: 20px;
                 -moz-border-radius: 20px;
@@ -177,15 +142,111 @@ body {
                 -o-border-radius: 20px;
             }
 
+            .nb_question {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 24px;
+                color: $color-text-2;
+                border: 2px solid $color-border;
+                box-shadow: 2px 2px 5px $color-shadow-1;
+                background-color: $backround-container;
+                transition: all 0.5s;
+
+                &:hover {
+                    background-color: $color-back-btn-second;
+                    color: $color-text-1;
+                    height: 100px;
+                    width: 100px;
+                    font-size: 36px;
+                    transition: all 0.5s;
+                    -webkit-transition: all 0.5s;
+                    -moz-transition: all 0.5s;
+                    -ms-transition: all 0.5s;
+                    -o-transition: all 0.5s;
+                }
+            }
+
+            .score {
+                display: flex;
+                flex-direction: column;
+                font-size: 1.5em;
+                color: $color-text-2;
+                p {
+                    margin: 0;
+                }
+
+                #points {
+                    font-size: 2em;
+                }
+            }
+        }
+
+        .container-reponse {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+
+            .container-theme{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                color: $color-text-2;
+                margin-left: -5vw;
+                
+
+                .theme{
+                    width: 15vw;
+                    height: 4rem;
+                    font-size: 2rem;
+                    text-align: center;
+                    padding: 5px;
+                    padding-top:1rem;
+                    margin-top: -10px;
+                    background-color: $backround-container;
+                    border: 1px solid $color-border;
+                    box-shadow: 2.5px 2.5px 5px $color-shadow-1;
+                    text-shadow: 2px 2px 5px $color-shadow-2;
+                    white-space: nowrap; /* Empêcher le retour à la ligne */
+                    overflow: hidden; /* Masquer le texte qui dépasse */
+                    text-overflow: ellipsis; /* Ajouter des points de suspension pour le texte tronqué */
+                    
+
+                    border-radius: 50px;
+                    transition: all 0.5s;
+
+
+                    &:hover {
+                        background-color: $color-back-btn-second;
+                        color: $color-text-1;
+                        border: 1px solid $color-back-btn-second;
+                        box-shadow: 5px 5px 5px $color-shadow-1;
+                        transition: all 0.5s;
+                        -webkit-transition: all 0.5s;
+                        -moz-transition: all 0.5s;
+                        -ms-transition: all 0.5s;
+                        -o-transition: all 0.5s;
+                    }
+}
+            }
+
             .reponse {
                 display: flex;
                 flex-direction: row;
                 align-items: center;
                 justify-content: center;
-                width: 100%;
-                height: 100%;
+                width: 50vw;
+                height: 20vh;
                 justify-content: center;
-                margin-top: 10vh;
+                background-color: $color-back-btn-first;
+                border-radius: 20px;
+                margin-left: -2.5vw;
 
                 .btn_reponse {
                     display: inline-flex;
@@ -199,17 +260,34 @@ body {
                     border-radius: 5px;
                     font-size: 16px;
                     color: $color-text-2;
-                    background-color: $color-back-btn-first;
-                    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+                    background-color: $backround-container;
+                    box-shadow: 2px 2px 5px $color-shadow-1;
                     overflow: hidden;
                     appearance: none;
                     -webkit-appearance: none;
                     -moz-appearance: none;
-                    transition: border-color 0.3s, box-shadow 0.3s;
+
+                    transition: all 0.3s;
+                    -webkit-transition: all 0.3;
+                    -moz-transition: all 0.3;
+                    -ms-transition: all 0.3;
+                    -o-transition: all 0.3;
 
                     &:focus {
                         border-color: $backround-header;
-                        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+                        box-shadow: 0 0 10px $color-shadow-1;
+                    }
+
+                    &:hover {
+                        background-color: $color-back-btn-second;
+                        color: $color-text-1;
+                        border-color: $color-back-btn-first;
+                        box-shadow: 5px 5px 10px $color-shadow-1;
+                        transition: all 0.3s;
+                        -webkit-transition: all 0.3;
+                        -moz-transition: all 0.3;
+                        -ms-transition: all 0.3;
+                        -o-transition: all 0.3;
                     }
 
                     .icon {
@@ -221,6 +299,78 @@ body {
                         animation: fly 1s ease forwards;
                     }
                 }
+
+                #reponse {
+                    max-width: 40vw;
+                    min-width: 20vw;
+                    width: 30vw;
+                    max-height: 10vh;
+                    min-height: 2rem;
+                    margin-bottom: 6vh;
+                    padding: 10px;
+                    margin: 10px 0;
+                    border: 2px solid $color-border;
+                    border-radius: 5px;
+                    font-size: 16px;
+                    color: $color-text-2;
+
+                    overflow-y: hidden; /* Masquer la barre de défilement verticale */
+                    resize: auto; /* Désactiver le redimensionnement manuel */
+
+                    background-color: $backround-container;
+                    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+                    appearance: none;
+                    -webkit-appearance: none;
+                    -moz-appearance: none;
+                    transition:
+                        border-color 0.3s,
+                        box-shadow 0.3s;
+
+                    &:focus {
+                        border-color: $color-back-btn-second;
+                        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+                        outline: none;
+                    }
+
+                    &::placeholder {
+                        color: $color-text-2;
+                        opacity: 0.6;
+                    }
+                }
+            }
+
+            .btn-skip{
+                height: 5vh;
+                width: 10vw;
+                font-size: 1.5em;
+                font-weight: bold;
+                color: $color-text-2;
+                background-color: $color-back-btn-first;
+                border: 1px solid $color-border;
+                box-shadow: 2.5px 2.5px 5px $color-shadow-1;
+                text-shadow: 2px 2px 5px $color-shadow-2;
+                border-radius: 20px;
+                transition: all 0.5s;
+
+                &:hover {
+                    background-color: $color-back-btn-second;
+                    color: $color-text-1;
+                    border: 1px solid $color-back-btn-second;
+                    box-shadow: 5px 5px 5px $color-shadow-1;
+                    transition: all 0.5s;
+                    -webkit-transition: all 0.5s;
+                    -moz-transition: all 0.5s;
+                    -ms-transition: all 0.5s;
+                    -o-transition: all 0.5s;
+                }
+
+                &:active{
+                    animation: clicked 1s ease forwards;
+                    -webkit-animation: clicked 1s ease forwards;
+                    -moz-animation: clicked 1s ease forwards;
+                    -ms-animation: clicked 1s ease forwards;
+                    -o-animation: clicked 1s ease forwards;
+}
             }
         }
     }
@@ -239,5 +389,17 @@ body {
         -moz-transform: translateX(12vw);
         -ms-transform: translateX(12vw);
         -o-transform: translateX(12vw);
+    }
 }
+
+@keyframes clicked {
+    0% {
+        box-shadow: 5px 5px 5px $color-shadow-1;
+    }
+    50% {
+        box-shadow: 2px 2px 2px $color-shadow-1;
+    }
+    100% {
+        box-shadow: 5px 5px 5px $color-shadow-1;
+    }
 }

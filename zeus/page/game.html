@@ -1,38 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="../style/game-style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
   </head>
   <body>
     <nav></nav>
     <main>
       <div class="container">
-        <div class="nb_question">5</div>
-
         <div class="container-question">
-          <div class="question">question du serveur Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident reiciendis aperiam deserunt officiis, dolor dolorum beatae hic ipsa dignissimos adipisci eveniet harum fuga dolore blanditiis voluptatibus optio aliquam, illum nostrum. </div>
-
+          <div class="nb_question">5</div>
+          <div class="question">question du serveur</div>
+          <div class="score">
+            <p>Score :</p>
+            <p><span id="points">0</span> pts</p>
+          </div>
+        </div>
+        <div class="container-reponse">
+            <div class="container-theme">
+                <p>Thème :</p>
+                <div class="theme">Cinema</div>
+            </div>
           <div class="reponse">
             <form action="" onsubmit="reponse(); return false;">
-              <input
+              <textarea
                 type="text"
                 name="reponse"
                 id="reponse"
                 placeholder="Votre réponse"
-              />
+              ></textarea>
               <button type="submit" class="btn_reponse">
                 <i class="fas fa-paper-plane icon"></i>
               </button>
             </form>
           </div>
-        </div>
-
-        <div class="points">
-          <p>Points : <span id="points">0</span></p>
+          <button class="btn-skip">Skip</button>
         </div>
       </div>
     </main>
