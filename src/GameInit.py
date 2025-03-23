@@ -45,6 +45,24 @@ class GameInit:
         self.ai = ia(model, difficulty, thema)
         return self.ai
     
+    def getLeaderboard(self, ip):
+        """
+        return a str of the top 8 players
+        exemple : "1/username1:score,username2:score,ect..."
+        """
+        rvalue = ""
+        self.cursor.execute("SELECT ip, name, score FROM players ORDER BY score DESC")
+        players = self.cursor.fetchall()  # Fetch all results
+        for i in range(0, len(players)):
+            if (i!=0): rvalue+=","
+            player = players[0]
+            if i<=8:
+                rvalue += f"{i}/{player[1]}:{player[2]}"
+            elif player[0] == ip:
+                rvalue += f"{i}/{player[1]}:{player[2]}"
+        return rvalue
+
+
     def add_player(self, name, ip):
         """
         Adds a new player to the database.
@@ -54,7 +72,7 @@ class GameInit:
         score (int): The initial score of the player.
         ip (str): The IP address of the player.
 
-        Returns:
+        Returns:s
         None
         """
         score = 0

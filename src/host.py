@@ -42,18 +42,16 @@ def host_launch(question_amount, difficulty, theme, port):
                     if my_cursor.fetchone() is None: #si l'ip n'est pas dans la base, l'ajouter et l'envoyer dans la cession de jeu
                         game.add_player(msg, ip)
                         server.boardcastMessageToClient(message=game.ai.get_question(0), ip=ip)
-
-                    ## TODO you have to manage other messages as well 
-                    ## (note the answer or send the top 10 player like this : "username1: score_u1,username2, score_u2, ect...")
                     else :
                         my_cursor.execute("SELECT id_question FORM players WHERE ip = ?", (ip))
                         id_q = my_cursor.fetchone()
-                        if  id_q >= question_amount:
+                        if  id_q >= question_amount: # When the player already finished just send the leaderboard
                             pass # leaderboard
-                            # TODO code a func to return the leaderboard
+                            server.boardcastMessageToClient(message=game.getLeaderboard(ip), ip=ip)
 
                         else :
-                            game.ai.answer(msg ,ip, id_q) # send answer
+                            if (msg!="None"):
+                                game.ai.answer(msg ,ip, id_q) # send answer
 
                             #get next question & change player id_question
                             next_q = game.ai.get_question(id_q+1)

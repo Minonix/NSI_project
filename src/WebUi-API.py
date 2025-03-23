@@ -76,15 +76,22 @@ def api_sendMessage():
 
 @app.route('/waitForMessage')
 def api_getNewMessages():
-     while not client_instance.hasRecievedNewData():
-           pass
-     data = client_instance.getRecievedData()
-     return jsonify({"message":data[0]})
+    while not client_instance.hasRecievedNewData():
+        pass
+    data = client_instance.getRecievedData()
+    return jsonify({"message":data[0]})
 
 @app.route('/getLeaderboard')
 def api_getLeaderboard():
-     # send a message to request leaderboard then wait for new message
-     pass #TODO return {"first_u":username, first_s:score, second_u...} top 8 at most 
+    while not client_instance.hasRecievedNewData():
+        pass
+    data = client_instance.getRecievedData()
+    # "1/username1:score,username2:score,ect..."
+    data = data.split(",")
+    dico = {}
+    for i in data:
+        dico.update(f"{i.split('/')[0]}", f"{i.split('/')[1].split(":")[0]} : {i.split('/')[1].split(":")[1]}")
+    return jsonify(dico)
 
 # MISC
 
