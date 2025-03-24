@@ -3,7 +3,11 @@ import threading
 from flask import Flask, request, jsonify
 import encoding
 import host as hst
+import os
+import webbrowser
 import twisted_server #replace this with the file with bastos server logic
+index = os.path.abspath("index.html")
+webbrowser.open(f"file://{index}")
 
 # GLOBALs
 PORT = 22222

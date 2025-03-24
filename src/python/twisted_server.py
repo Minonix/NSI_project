@@ -21,7 +21,8 @@ class Server():
         self.port = port
         self.factory = self.ClientFactory()
         self.factory.server_instance = self
-
+        
+        os.makedirs(os.path.dirname(recievedDataFilePATH), exist_ok=True)
         tmp = self.getRecievedData()
 
     

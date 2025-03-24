@@ -14,8 +14,8 @@ class Client() :
         self.port = port
         self.factory = self.Factory(name)
 
-        # TODO clear datafile
-
+        # clear + make dir if not found
+        os.makedirs(os.path.dirname(recievedDataFilePATH), exist_ok=True)
         tmp = self.getRecievedData()
 
     
