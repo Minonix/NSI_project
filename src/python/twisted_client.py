@@ -1,6 +1,7 @@
 from twisted.internet import protocol, reactor
 import encoding
 import threading
+import os
 
 
 tmp = None #used to send the username on first connection
@@ -15,7 +16,7 @@ class Client() :
         self.factory = self.Factory(name)
 
         # clear + make dir if not found
-        os.makedirs(os.path.dirname(recievedDataFilePATH), exist_ok=True)
+        os.makedirs(os.path.dirname(recievedDataFilePATHClient), exist_ok=True)
         tmp = self.getRecievedData()
 
     

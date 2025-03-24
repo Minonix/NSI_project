@@ -1,5 +1,12 @@
 document.addEventListener('DOMContentLoaded', function () {
     const reponseButton = document.querySelector('.btn_reponse');
+    const code = sessionStorage.getItem('code');
+    const boxCode = document.getElementById('box-code');
+
+    if (code) {
+        console.log("le code : ", code);
+        boxCode.textContent = code;
+    }
 
     if (reponseButton) {
         reponseButton.addEventListener('click', function (event) {
@@ -16,8 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 button.classList.remove('animate');
             }, 1000); // Durée de l'animation
         });
-    }
-
+    };
 });
 
 

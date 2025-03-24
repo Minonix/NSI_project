@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const backButtonHost = document.getElementById("btn-back-host");
     const lunchContainer = document.getElementById("lunch-Form");
 
+
     joinButton.addEventListener('click', function(event) {
         event.preventDefault();
         const elementToChange = document.getElementById("join-form");
@@ -86,26 +87,78 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-function create_game() {
+function create_game(event) {
     event.preventDefault();
-    const pseudo = document.getElementById("name").value;
+    const pseudo = document.getElementById("username").value;
     const theme = document.getElementById("theme").value;
-    const nbQuestion = document.getElementById("nb_question").value;
-    const difficulte = document.getElementById("difficulte").value;
-    console.log("Pseudo:", pseudo);
-    console.log("Thème:", theme);
-    console.log("Nombre de questions:", nbQuestion);
-    console.log("Difficulté:", difficulte);
+    const nbQuestion = parseInt(document.getElementById("number").value, 10); // Conversion en entier
+    const difficulte = document.getElementById("difficulty").value;
+
+    if (difficulte  == 'Facile') {
+        const difficulty = 1;
+    } else if (difficulte == 'Moyen') {
+        const difficulty = 2;
+    } else if (difficulte == 'Difficile') {
+        const difficulty = 3;
+    } else {
+        const difficulty = 4;
+    }
+
+
     sessionStorage.setItem("pseudo", pseudo);
     sessionStorage.setItem("theme", theme);
     sessionStorage.setItem("nbQuestion", nbQuestion);
-    sessionStorage.setItem("difficulte", difficulte);
-    window.location.href = "page/game.html";
+    sessionStorage.setItem("difficulte", difficulty);
+
+    fetch('http://127.0.0.1:5000/host', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            username: pseudo,
+            theme: theme,
+            number: nbQuestion,
+            difficulty: difficulty
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+        sessionStorage.setItem("code", data.code);
+        window.location.href = "page/game.html";
+    })
+    .catch(error => console.error('Error:', error));
+
 }
 
-function join_game() {
+function join_game(event) {
+    event.preventDefault();
     const pseudo = document.getElementById("name").value;
     const code = document.getElementById("code").value;
     sessionStorage.setItem("pseudo", pseudo);
     sessionStorage.setItem("code", code);
+
+    fetch('http://127.0.0.1:5000/join', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            username: pseudo,
+            code: code
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+        if (data.status == "Client Started") {
+            window.location.href = "page/game.html";
+        } else {
+            alert("Code invalide");
+        }
+    })
+    .catch(error => console.error('Error:', error));
+
+    
 }

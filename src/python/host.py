@@ -1,5 +1,6 @@
 import GameInit
 import sqlite3
+import time
 import threading
 import twisted_server as TS
 from ia import *
@@ -15,15 +16,9 @@ def host_launch(question_amount, difficulty, theme, port):
         premiere_question = game.ai.generate_text()
         # print("première question crée")
         def create_questions_serie(n):
-
-            MAX = 20
-            MIN = 1
-            n = n - 1
-
-            if n<MIN: n = MIN
-            if n>MAX: n = MAX
-
+            n = n - 1 #on enleve la première question
             for i in range(0, n):
+                time.sleep(1)
                 game.ai.next_question()
 
         thread = threading.Thread(target=create_questions_serie(question_amount))
@@ -67,7 +62,7 @@ def host_launch(question_amount, difficulty, theme, port):
                             server.boardcastMessageToClient(message=next_q, ip=ip)
 
 
-                    
+
                     my_connexion.commit()
 
     except Exception as e:
@@ -76,4 +71,4 @@ def host_launch(question_amount, difficulty, theme, port):
 
 
 
-#print(host_launch(10))
+# print(host_launch(10))
