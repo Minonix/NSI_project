@@ -71,6 +71,7 @@ class GameInit:
         name (str): The name of the player.
         score (int): The initial score of the player.
         ip (str): The IP address of the player.
+        id_question (int): The ID of the current question.
 
         Returns:s
         None
