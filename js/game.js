@@ -24,6 +24,8 @@ document.addEventListener('DOMContentLoaded', function () {
             }, 1000); // Durée de l'animation
         });
     };
+
+    
 });
 
 

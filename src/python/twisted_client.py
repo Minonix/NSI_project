@@ -89,6 +89,7 @@ class Client() :
         renvoie sous forme de listes tout les messages recus (stockées dans recievedDataFilePATH) puis les effaces
         '''
         global recievedDataFilePATHClient
+        os.makedirs(os.path.dirname(recievedDataFilePATHClient), exist_ok=True)
         with open(recievedDataFilePATHClient, mode="r") as f:
             lines = f.readlines()
         with open(recievedDataFilePATHClient, mode="w") as f:
