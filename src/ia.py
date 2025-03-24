@@ -166,11 +166,3 @@ class ia:
             return add_point(response_text[0], ip_player)
         except Exception as e:
             print(f"An error occurred in answer: {e}")
-
-
-
-#premier_test = ia("gemini-2.0-flash", theme, difficulty)
-# print(premier_test.new_question(1))
-# print(premier_test.generate_text())
-# print(premier_test.next_question())
-# print(premier_test.answer("test", "127.0.0.1"))

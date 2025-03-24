@@ -29,7 +29,7 @@ class GameInit:
 
         # Create a cursor object to execute SQL commands
         self.cursor = self.my_connexion.cursor()
-        
+
     def IA(self, model, difficulty, thema):
         """
         Initializes the AI with the given model, difficulty, and theme.
@@ -44,7 +44,7 @@ class GameInit:
         # Initialize the AI with the given model, difficulty, and theme
         self.ai = ia(model, difficulty, thema)
         return self.ai
-    
+
     def getLeaderboard(self, ip):
         """
         return a str of the top 8 players

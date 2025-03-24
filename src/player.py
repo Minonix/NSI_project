@@ -51,4 +51,3 @@ def add_point(point, ip):
     cursor.execute(request)
     my_connexion.commit()
     return score
-        
