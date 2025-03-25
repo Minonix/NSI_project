@@ -16,12 +16,16 @@ class Client() :
         self.factory = self.Factory(name)
 
         # clear + make dir if not found
-        os.makedirs(os.path.dirname(recievedDataFilePATHClient), exist_ok=True)
+        try :
+            with open(recievedDataFilePATHClient, "x"):
+                pass
+        except:
+            pass
         tmp = self.getRecievedData()
 
     
     def connect(self) :
-        reactor.connectTCP(encoding.decoder(self.hostcode), self.port, self.factory)
+        reactor.connectTCP(host=encoding.decoder(self.hostcode), port=self.port, factory=self.factory)
         reactor.run(installSignalHandlers=False) 
         
     def start(self):
@@ -89,7 +93,7 @@ class Client() :
         renvoie sous forme de listes tout les messages recus (stockées dans recievedDataFilePATH) puis les effaces
         '''
         global recievedDataFilePATHClient
-        os.makedirs(os.path.dirname(recievedDataFilePATHClient), exist_ok=True)
+        #os.makedirs(os.path.dirname(recievedDataFilePATHClient), exist_ok=True)
         with open(recievedDataFilePATHClient, mode="r") as f:
             lines = f.readlines()
         with open(recievedDataFilePATHClient, mode="w") as f:
