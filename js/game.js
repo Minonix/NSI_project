@@ -1,12 +1,22 @@
 document.addEventListener('DOMContentLoaded', function () {
     const reponseButton = document.querySelector('.btn_reponse');
-    const code = sessionStorage.getItem('code');
+    const leaveButton = document.querySelector('.btn_quit');
     const boxCode = document.getElementById('box-code');
+    const boxTheme = document.getElementById('box-theme');
+    
+    const code = sessionStorage.getItem('code');
+    const theme = sessionStorage.getItem('theme');
 
     const compteurButton = document.getElementById('compteur');
     let compteur = 1;
 
     compteurButton.textContent = compteur;
+
+
+    if (theme) {
+        console.log("le theme : ", theme);
+        boxTheme.textContent = theme;
+    }
 
     if (code) {
         console.log("le code : ", code);
@@ -20,8 +30,13 @@ document.addEventListener('DOMContentLoaded', function () {
             const button = this;
             const icon = button.querySelector('.icon');
 
+            const reponse = document.getElementById('reponse').value;
+            console.log(reponse);
+            
+
             compteur += 1;
             compteurButton.textContent = compteur;
+            nextQuestion(compteur);
             console.log(compteur);
 
             // Ajouter la classe pour l'animation
@@ -34,13 +49,13 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     };
 
-    //TODO: ne fonctionne pas, jsp pk
-    const buttonSkip = document.getElementById('skip');
+    const buttonSkip = document.querySelector('.btn-skip');
     if (buttonSkip) {
         buttonSkip.addEventListener('click', function (event) {
             event.preventDefault(); // Empêcher le comportement par défaut du bouton
             compteur += 1;
             compteurButton.textContent = compteur;
+            nextQuestion(compteur);
             console.log(compteur);
         });
     }
@@ -50,3 +65,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
+function nextQuestion(compteur) {
+    //TODO: fetch sur la fonction pour obtenir la prochaine question
+
+    const nbQuestion = sessionStorage.getItem('nbQuestion');
+    if (compteur > nbQuestion) {
+        window.location.href = "score.html";
+    }
+}
