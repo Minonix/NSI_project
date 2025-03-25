@@ -84,6 +84,11 @@ def api_skip():
 
 @app.route('/waitForMessage')
 def api_getNewMessages():
+    """
+    get server messages
+    and return them to the web ui 
+    """
+
     while not client_instance.hasRecievedNewData():
         pass
     data = client_instance.getRecievedData()
@@ -109,7 +114,7 @@ def host(username):
 
 def join(username, code): #both as str
     global client_instance, PORT
-    client_instance = Client(username,PORT, code)
+    client_instance = Client(username, code, PORT)
     threading.Thread(target=client_instance.start, daemon=True).start()
 
 def sendToServer(msg):
