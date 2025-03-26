@@ -53,6 +53,7 @@ class ia:
         request = "CREATE TABLE IF NOT EXISTS prompt_history (id INTEGER PRIMARY KEY AUTOINCREMENT, prompt TEXT, response TEXT)"
         self.cursor.execute(request)
         self.my_connexion.commit()
+        self.my_connexion.close()
 
     def generate_text(self):
         """
@@ -79,6 +80,7 @@ class ia:
             request = f"INSERT INTO question_history (question, answer) VALUES (?,?)"
             self.cursor.execute(request, (response_text[0], response_text[1]))
             self.my_connexion.commit()
+            self.my_connexion.close()
             return response_text[0]
         except Exception as e:
             print(f"An error occurred in generate_text: {e}")
@@ -111,6 +113,7 @@ class ia:
             request = f"INSERT INTO question_history (question, answer) VALUES (?,?)"
             self.cursor.execute(request, (response_text[0], response_text[1]))
             self.my_connexion.commit()
+            self.my_connexion.close()
             # response_text[1]
             return
         except Exception as e:
@@ -134,6 +137,8 @@ class ia:
         request = f"SELECT question FROM question_history WHERE id = ?;"
         self.cursor.execute(request, str(id))
         question = self.cursor.fetchone()[0]
+        my_connexion.commit()
+        my_connexion.close()
         return question
 
     def answer(self, answer, ip_player, id_question):
@@ -164,6 +169,8 @@ class ia:
                 model=self.model, contents=prompt)
             response_text = response.candidates[0].content.parts[0].text
             response_text = response_text.split("\-*-/")
+            self.my_connexion.commit()
+            self.my_connexion.close()
             return add_point(response_text[0], ip_player)
         except Exception as e:
             print(f"An error occurred in answer: {e}")

@@ -60,6 +60,8 @@ class GameInit:
                 rvalue += f"{i}/{player[1]}:{player[2]}"
             elif player[0] == ip:
                 rvalue += f"{i}/{player[1]}:{player[2]}"
+        my_connexion.commit()
+        my_connexion.close()
         return rvalue
 
 
@@ -84,7 +86,8 @@ class GameInit:
         request = "INSERT OR IGNORE INTO players (ip, name, score, id_question) VALUES (?, ?, ?, ?)"
         self.cursor.execute(request, (ip, name, score, 0))
 
-        # Commit the transaction to save the changes to the database
+        # Commit and close the transaction to save the changes to the database
         self.my_connexion.commit()
+        self.my_connexion.close()
     
 
