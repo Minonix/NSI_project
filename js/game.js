@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return data.message;
         } catch (error) {
             console.error('Erreur lors de la récupération de la question :', error);
-            return null;
+            return "Erreur lors du chargement de la question.";
         } finally {
             hideLoadingSpinner(); // Masquer la roue de chargement une fois la récupération terminée
         }
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Fonction pour afficher la question actuelle
     function displayQuestion(question) {
-        questionElement.textContent = question || "Erreur lors du chargement de la question.";
+        questionElement.textContent = question;
     }
 
     // Fonction pour gérer la logique de la prochaine question
@@ -68,42 +68,23 @@ document.addEventListener('DOMContentLoaded', function () {
         // Désactiver les boutons pendant le chargement
         disableButtons();
 
-        // Vérifier si une question est déjà prête
-        const currentQuestion = sessionStorage.getItem('NextQuestion');
-        if (currentQuestion) {
-            displayQuestion(currentQuestion); // Affiche la question préparée
-            sessionStorage.removeItem('NextQuestion'); // Supprime la question affichée
-        } else {
-            // Si aucune question n'est prête, afficher la roue de chargement et charger une nouvelle question
-            const newQuestion = await fetchQuestion();
-            displayQuestion(newQuestion);
-        }
+        // Charger et afficher la question
+        const question = await fetchQuestion();
+        displayQuestion(question);
 
-        // Préparer la prochaine question si ce n'est pas la dernière
-        if (compteur < nbQuestion) {
-            const nextQuestion = await fetchQuestion();
-            sessionStorage.setItem('NextQuestion', nextQuestion);
-        }
-
-        // Activer les boutons une fois la prochaine question prête
+        // Activer les boutons une fois la question affichée
         enableButtons();
 
         // Mettre à jour le compteur
         compteurButton.textContent = `${compteur} / ${nbQuestion}`;
     }
 
-    // Initialisation : charger la première question et préparer la suivante
+    // Initialisation : charger la première question
     async function initGame() {
         showLoadingSpinner(); // Afficher la roue de chargement au début
 
         const firstQuestion = await fetchQuestion();
         displayQuestion(firstQuestion); // Afficher immédiatement la première question
-
-        // Préparer la prochaine question
-        if (nbQuestion > 1) {
-            const nextQuestion = await fetchQuestion();
-            sessionStorage.setItem('NextQuestion', nextQuestion);
-        }
 
         compteurButton.textContent = `${compteur} / ${nbQuestion}`;
         

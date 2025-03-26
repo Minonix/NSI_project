@@ -5,7 +5,7 @@ import threading
 import os
 import encoding
 
-recievedDataFilePATH = "server/data.tmp"
+recievedDataFilePATH = "src/python/server/data.tmp" #TODO: peut-etre a modifier l'ors de la mise en prod
 
 class Server():
     """
