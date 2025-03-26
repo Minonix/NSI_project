@@ -26,7 +26,8 @@ class Client() :
     
     def connect(self) :
         reactor.connectTCP(host=encoding.decoder(self.hostcode), port=self.port, factory=self.factory)
-        reactor.run(installSignalHandlers=False) 
+        if not reactor.running:  # Prevent multiple reactor instances
+            reactor.run(installSignalHandlers=0)
         
     def start(self):
         """
@@ -53,14 +54,14 @@ class Client() :
         def dataReceived(self, data):
             global recievedDataFilePATHClient
             
-            #print(client_ip + ":" + line.decode() + "\n")
+            print("recieved :" + data.decode() + "\n")
             with open(recievedDataFilePATHClient, mode="a+") as f:
                 f.writelines(data.decode() + "\n")
         
         def lineReceived(self, line): # write data in a file so it can be used later
             global recievedDataFilePATHClient
 
-            #print(client_ip + ":" + line.decode() + "\n")
+            print("recieved :" + line.decode() + "\n")
             with open(recievedDataFilePATHClient, mode="a+") as f:
                 f.writelines(line.decode() + "\n")
 

@@ -6,7 +6,11 @@ import encoding
 import host as hst
 import os
 import webbrowser
+import time
 import twisted_server #replace this with the file with bastos server logic
+
+app = Flask(__name__)
+CORS(app)
 
 index = os.path.abspath("index.html") #TODO: rajouter le '../../' lors de la fabrication de la version de prod
 webbrowser.open(f"file://{index}")
@@ -24,9 +28,6 @@ def getLanConnectionCode():
 
 # FLASK 
 
-app = Flask(__name__)
-CORS(app)
-
 @app.route('/host', methods=['POST'])
 def api_host():
     global PORT
@@ -39,6 +40,7 @@ def api_host():
     difficulty : The difficulty
     theme : The Subject of the question
     '''
+
     data = request.json
     num = data.get("number", "1")
     dif = data.get("difficulty", "1")
@@ -92,7 +94,7 @@ def api_getNewMessages():
     """
 
     while not client_instance.hasRecievedNewData():
-        pass
+        time.sleep(0.5)
     data = client_instance.getRecievedData()
     return jsonify({"message": data[0]})
 
@@ -111,7 +113,7 @@ def api_getLeaderboard():
 # MISC
 
 def host(username):
-    # TODO run server (the one that do api calls) code in a thread
+
     threading.Thread(target=join, args=(username, getLanConnectionCode()), daemon=True).start()
 
 def join(username, code): #both as str

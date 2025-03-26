@@ -74,6 +74,7 @@ class ia:
                 model=self.model, contents=prompt
             )
             response_text = response.candidates[0].content.parts[0].text
+            #print("DEBUG : " + response_text)
             response_text = response_text.split("\-*-/")
             request = f"INSERT INTO question_history (question, answer) VALUES (?,?)"
             self.cursor.execute(request, (response_text[0], response_text[1]))
@@ -151,10 +152,10 @@ class ia:
         str
             The evaluation score out of 4, where 4 is the highest score and 0 is the lowest.
         """
-        request = f"SELECT question FROM question_history WHERE id = ? FROM question_history)"
+        request = f"SELECT question FROM question_history WHERE id = ?"
         self.cursor.execute(request, id_question)
         question = self.cursor.fetchone()[0]
-        request = f"SELECT answer FROM question_history WHERE id = ? FROM question_history)"
+        request = f"SELECT answer FROM question_history WHERE id = ?"
         self.cursor.execute(request, id_question)
         ans = self.cursor.fetchone()[0]
         prompt = f"Est-ce que la réponse suivante est correcte: {answer}. par rapport à la question : {question} et ta reponse correct: {ans}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. revoie moi uniquement la note sur 4 uniquement où 4 est la meilleure note et 0 la pire, renvoie moi 0 si la réponse est incorrecte, 1 si c'est pas mal mais pas top, 2 si c'est bien mais pas parfait, 3 si c'est presque parfait, 4 si c'est parfait. revoie moi uniquement la note."

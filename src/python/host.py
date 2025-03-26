@@ -5,7 +5,12 @@ import threading
 import twisted_server as TS
 from ia import *
 
+DEBUG = True
 def host_launch(question_amount, difficulty, theme, port):
+
+    server = TS.Server(port)
+    server.start()
+    print(server.getLanConnectionCode())
 
     try:
         # print("fonction lancée")
@@ -14,8 +19,10 @@ def host_launch(question_amount, difficulty, theme, port):
         game = GameInit.GameInit(difficulty, theme)
         # print("jeu lancé")
         premiere_question = game.ai.generate_text()
+        if DEBUG : print("first question :" + game.ai.get_question(1))
         # print("première question crée")
         def create_questions_serie(n):
+            if DEBUG : print("create question thread started")
             n = n - 1 #on enleve la première question
             for i in range(0, n):
                 time.sleep(1)
@@ -25,9 +32,10 @@ def host_launch(question_amount, difficulty, theme, port):
         thread.start()
         # create_questions_serie(n)
         # print("demarrage du serveur")
-        server = TS.Server(port)
-        server.start()
-        print(server.getLanConnectionCode())
+        
+        game.add_player("DEFAULT", "0.0.0.0") # create the players table if not exist
+        
+        if DEBUG : print("start server")
         verifier = True #lancement du serveur
         while verifier:
             # print("en attente de connexion")
@@ -40,18 +48,26 @@ def host_launch(question_amount, difficulty, theme, port):
                         msg = lst[1:]
                         ip = lst[0]
                         msg = "".join(msg)
-                    my_cursor.execute("SELECT * FROM players WHERE ip = ?", (ip))
+                    my_cursor.execute("SELECT * FROM players WHERE ip = ?", (ip,))
                     if my_cursor.fetchone() is None: #si l'ip n'est pas dans la base, l'ajouter et l'envoyer dans la cession de jeu
+                        if DEBUG : print(f"new player : {msg}, {ip}")
                         game.add_player(msg, ip)
-                        server.boardcastMessageToClient(message=game.ai.get_question(0), ip=ip)
+                        q1 = game.ai.get_question(1)
+
+                        #server.broadcastMessage(message="test??")
+                        server.boardcastMessageToClient(message=q1, ip=ip)
                     else :
-                        my_cursor.execute("SELECT id_question FORM players WHERE ip = ?", (ip))
+                        my_cursor.execute("SELECT id_question FROM players WHERE ip = ?", (ip,))
                         id_q = my_cursor.fetchone()
-                        if  id_q >= question_amount: # When the player already finished just send the leaderboard
+                        if DEBUG : print(id_q)
+
+                        if  id_q[0] >= question_amount: # When the player already finished just send the leaderboard
+                            if DEBUG : print("send leaderboard to " + ip)
                             pass # leaderboard
                             server.boardcastMessageToClient(message=game.getLeaderboard(ip), ip=ip)
 
                         else :
+                            if DEBUG : print(f"answer from : {ip} : {msg}")
                             if (msg!="None"):
                                 game.ai.answer(msg ,ip, id_q) # send answer
 

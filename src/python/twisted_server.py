@@ -2,6 +2,7 @@ from twisted.internet import protocol, reactor, threads
 from twisted.protocols import basic
 import urllib.request
 import threading
+import os
 import encoding
 
 recievedDataFilePATH = "server/data.tmp"
@@ -22,7 +23,11 @@ class Server():
         self.factory = self.ClientFactory()
         self.factory.server_instance = self
         
-        os.makedirs(os.path.dirname(recievedDataFilePATH), exist_ok=True)
+        try :
+            with open(recievedDataFilePATH, "x"):
+                pass
+        except:
+            pass
         tmp = self.getRecievedData()
 
     
@@ -51,7 +56,9 @@ class Server():
         used to recive data from clients
         """
         reactor.listenTCP(self.port, self.factory)
-        reactor.run(installSignalHandlers=0) 
+        if not reactor.running:  # Prevent multiple reactor instances
+            reactor.run(installSignalHandlers=0)
+        
 
 
     # == Protocols/Factories ==
@@ -124,7 +131,9 @@ class Server():
 
         """
         for client in self.factory.clients.keys():
-            if client == ip:
+            print("client ? " + client + "/ ip : " + ip)
+            if client.strip() == ip.strip():
+                print(f"send {message} to {ip}")
                 self.factory.clients.get(client).sendLine(message.encode('utf-8'))
 
     def boardcastMessageToClients(self, message, ips):
