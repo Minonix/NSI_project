@@ -68,12 +68,15 @@ document.addEventListener('DOMContentLoaded', function () {
         // Désactiver les boutons pendant le chargement
         disableButtons();
 
-        // Récupérer et afficher la question préparée
+        // Vérifier si une question est déjà prête
         const currentQuestion = sessionStorage.getItem('NextQuestion');
         if (currentQuestion) {
             displayQuestion(currentQuestion); // Affiche la question préparée
+            sessionStorage.removeItem('NextQuestion'); // Supprime la question affichée
         } else {
-            displayQuestion("Erreur : aucune question disponible."); // Message d'erreur si aucune question
+            // Si aucune question n'est prête, afficher la roue de chargement et charger une nouvelle question
+            const newQuestion = await fetchQuestion();
+            displayQuestion(newQuestion);
         }
 
         // Préparer la prochaine question si ce n'est pas la dernière
@@ -94,11 +97,17 @@ document.addEventListener('DOMContentLoaded', function () {
         showLoadingSpinner(); // Afficher la roue de chargement au début
 
         const firstQuestion = await fetchQuestion();
-        sessionStorage.setItem('NextQuestion', firstQuestion);
+        displayQuestion(firstQuestion); // Afficher immédiatement la première question
 
+        // Préparer la prochaine question
+        if (nbQuestion > 1) {
+            const nextQuestion = await fetchQuestion();
+            sessionStorage.setItem('NextQuestion', nextQuestion);
+        }
+
+        compteurButton.textContent = `${compteur} / ${nbQuestion}`;
+        
         hideLoadingSpinner(); // Masquer la roue de chargement une fois la première question chargée
-
-        await nextQuestion(); // Afficher la première question et préparer la suivante
     }
 
     // Gestion du bouton "Répondre"
@@ -125,13 +134,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
 
             compteur += 1;
-
-            // Si la prochaine question n'est pas prête, afficher la roue
-            const nextQuestion = sessionStorage.getItem('NextQuestion');
-            if (!nextQuestion) {
-                showLoadingSpinner();
-            }
-
             await nextQuestion(); // Afficher la prochaine question
         });
     }
@@ -141,13 +143,6 @@ document.addEventListener('DOMContentLoaded', function () {
         skipButton.addEventListener('click', async function (event) {
             event.preventDefault();
             compteur += 1;
-
-            // Si la prochaine question n'est pas prête, afficher la roue
-            const nextQuestion = sessionStorage.getItem('NextQuestion');
-            if (!nextQuestion) {
-                showLoadingSpinner();
-            }
-
             await nextQuestion(); // Afficher la prochaine question
         });
     }
