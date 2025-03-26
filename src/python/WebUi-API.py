@@ -71,10 +71,12 @@ def api_join():
 @app.route('/sendmessage')
 def api_sendMessage():
     if client_instance is None:
-        return jsonify({"status": "No Client"})
+        return jsonify({"status": False})
 
     msg = request.args.get("msg")
     client_instance.broadcastMessage(msg)
+    return jsonify({"status": True})
+    
 
 @app.route('/skip')
 def api_skip():
@@ -82,7 +84,7 @@ def api_skip():
         return jsonify({"status": "No Client"})
     client_instance.broadcastMessage("None")
 
-@app.route('/waitForMessage')
+@app.route('/waitForMessage', methods=['GET'])
 def api_getNewMessages():
     """
     get server messages

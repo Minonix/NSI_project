@@ -438,6 +438,30 @@ body {
     }
 }
 
+/* CSS pour la roue de chargement */
+.spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    z-index: 1000;
+}
+
+.spinner-circle {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #ccc;
+    border-top: 5px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
 @keyframes fly {
     0% {
         transform: translateX(0);
@@ -451,5 +475,14 @@ body {
         -moz-transform: translateX(12vw);
         -ms-transform: translateX(12vw);
         -o-transform: translateX(12vw);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
     }
 }
