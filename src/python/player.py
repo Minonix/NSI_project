@@ -50,6 +50,6 @@ def add_point(point, ip):
     request = f"""UPDATE players SET score = {score} WHERE ip = "{ip}";"""
     cursor.execute(request)
     my_connexion.commit()
-    my_connexion.close()
+    # my_connexion.close()
     return score
         

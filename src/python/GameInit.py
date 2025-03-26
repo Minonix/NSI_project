@@ -61,7 +61,7 @@ class GameInit:
             elif player[0] == ip:
                 rvalue += f"{i}/{player[1]}:{player[2]}"
         my_connexion.commit()
-        my_connexion.close()
+        # my_connexion.close()
         return rvalue
 
 
@@ -88,6 +88,6 @@ class GameInit:
 
         # Commit and close the transaction to save the changes to the database
         self.my_connexion.commit()
-        self.my_connexion.close()
+        # self.my_connexion.close()
     
 
