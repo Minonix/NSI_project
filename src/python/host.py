@@ -16,6 +16,9 @@ def host_launch(question_amount, difficulty, theme, port):
         # print("fonction lancée")
         my_connexion = sqlite3.connect("log.db")
         my_cursor = my_connexion.cursor()
+        # tester si remplacer la connexion à la db par my_connexion = sqlite3.connect("log.db", check_same_thread=False) peut parer au pb de port
+        
+        
         game = GameInit.GameInit(difficulty, theme)
         # print("jeu lancé")
         premiere_question = game.ai.generate_text()
