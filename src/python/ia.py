@@ -69,7 +69,7 @@ class ia:
         str
             The generated question and its answer, or None if an error occurs.
         """
-        prompt = f"Vous êtes un générateur de questions pédagogiques. Créez une question sur le thème suivant : {self.theme}. Les questions doivent être adaptées à un niveau de difficulté de [1-4], où 1 signifie facile et 4 très difficile. Assurez-vous que les questions sont variées et couvrent différents aspects du thème. Les informations doivent être vérifiables à partir de sources fiables, mais ne doivent pas être explicitement citées dans la question. Thème : {self.theme} Niveau de difficulté : {self.difficulty} Je veux que vous renvoyiez uniquement la question et la réponse. tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse."
+        prompt = f"Vous êtes un générateur de questions pédagogiques. Créez une question sur le thème suivant : {self.theme}. Les questions doivent être adaptées à un niveau de difficulté de [1-4], où 1 signifie facile et 4 très difficile. Assurez-vous que les questions sont variées et couvrent différents aspects du thème. Les informations doivent être vérifiables à partir de sources fiables, mais ne doivent pas être explicitement citées dans la question. Thème : {self.theme} Niveau de difficulté : {self.difficulty} Je veux que vous renvoyiez uniquement la question et la réponse. tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. La question doit être sous forme de quizz ou qcm de sorte à ce que les questiosn soient consises, je ne veux pas de questions avec des dictionnaires python par exemple"
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt
@@ -100,7 +100,7 @@ class ia:
         request = f"SELECT question FROM question_history WHERE id = (SELECT MAX(id) FROM question_history)"
         self.cursor.execute(request)
         last_question = self.cursor.fetchall()
-        prompt = f"Donne moi une question similaire à celle-ci en veillant à ce quelles soient différentes: {last_question} toujours sur le thème: {self.theme} et de difficulté: {self.difficulty}, tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. veille à ce que les questions et les réponses que tu donnes soient correctes et vérifiables. je veux uniquement la question et sa réponse, rien d'autre de ta part: de la forme question \-*-/ réponse. "
+        prompt = f"Donne moi une question similaire à celle-ci en veillant à ce quelles soient différentes: {last_question} toujours sur le thème: {self.theme} et de difficulté: {self.difficulty}, tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse. veille à ce que les questions et les réponses que tu donnes soient correctes et vérifiables. je veux uniquement la question et sa réponse, rien d'autre de ta part: de la forme question \-*-/ réponse. La question doit être sous forme de quizz ou qcm de sorte à ce que les questiosn soient consises, je ne veux pas de questions avec des dictionnaires python par exemple "
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt)
