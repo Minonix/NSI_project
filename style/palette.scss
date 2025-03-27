@@ -13,19 +13,31 @@ $color-text-2: rgb(18, 14, 98);
 $color-shadow-1: black;
 $color-shadow-2: rgba(68, 68, 68, 0.61);
 
-
 //TODO: créer un bug car il ne veux pas lir les style
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2&family=Rammetto+One&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2&family=Rammetto+One&display=swap");
 body {
-    font-family: 'Baloo 2', cursive !important; // Applique la police Baloo à tout le texte
+    font-family: "Baloo 2", cursive !important; // Applique la police Baloo à tout le texte
 }
 
-h1, h2, h3, h4, h5, h6, .btn, .btn_reponse {
-    font-family: 'Rammetto One', cursive !important; // Applique la police Rammetto aux titres et boutons
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.btn,
+.btn_reponse {
+    font-family: "Rammetto One", cursive !important; // Applique la police Rammetto aux titres et boutons
 }
 
-footer p {
-    font-size: 0.8em;
-    color: #777;
+footer {
+    text-align: center;
     margin-top: 20px;
+    color: $color-text-1;
+    font-size: 0.9rem;
+    // p {
+    //     font-size: 0.8em;
+    //     color: #777;
+    //     margin-top: 20px;
+    // }
 }
