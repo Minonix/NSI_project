@@ -25,7 +25,7 @@ def host_launch(question_amount, difficulty, theme, port):
             if DEBUG : print("create question thread started")
             n = n - 1 #on enleve la première question
             for i in range(0, n):
-                time.sleep(1)
+                time.sleep(0.1)
                 game.ai.next_question()
 
         thread = threading.Thread(target=create_questions_serie(question_amount))
