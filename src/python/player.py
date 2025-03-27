@@ -23,8 +23,8 @@ class player:
         self.ip = id
         self.name = name
         self.score = 0
-        self.my_connexion = sqlite3.connect("log.db")
-        self.cursor = self.my_connexion.cursor()
+        # self.my_connexion = sqlite3.connect("log.db")
+        # self.cursor = self.my_connexion.cursor()
 
 def add_point(point, ip):
     """
