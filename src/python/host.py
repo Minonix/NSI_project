@@ -83,7 +83,6 @@ def host_launch(question_amount, difficulty, theme, port):
 
 
         my_connexion.commit()
-        my_connexion.close()
 
     except Exception as e:
         print(f"Erreur: {e}")

@@ -1,7 +1,5 @@
 import sqlite3
 
-my_connexion = sqlite3.connect("log.db")
-cursor = my_connexion.cursor()
 class player:
     """
     Represents a player with an ID, name, and score.
@@ -40,6 +38,8 @@ def add_point(point, ip):
     Raises:
         ValueError: If the point value cannot be converted to an integer.
     """
+    my_connexion = sqlite3.connect("log.db")
+    cursor = my_connexion.cursor()
     score = 0
     point = point.replace("\n", "")
     point = int(point)
