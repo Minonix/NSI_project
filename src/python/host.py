@@ -68,12 +68,26 @@ def host_launch(question_amount, difficulty, theme, port):
 
                         else :
                             if DEBUG : print(f"answer from : {ip} : {msg}")
+
+                            # TODO fix -> Erreur: Error binding parameter 1: type 'tuple' is not supported
+                            # either in ai answer or player add point
+                            # add player seems to not add new correctly 
+
                             if (msg!="None"):
-                                game.ai.answer(msg ,ip, id_q) # send answer
+                                game.ai.answer(msg ,ip, id_q[0]) # send answer
 
                             #get next question & change player id_question
-                            next_q = game.ai.get_question(id_q+1)
-                            my_cursor.execute("UPDATE players SET id_question = id_question + 1 WHERE ip = ?", (ip))
+                            next_q = None
+
+                            while next_q == None:
+                                time.sleep(1)
+
+
+
+                                next_q = game.ai.get_question(id_q+1)
+
+                            if DEBUG : print("next q : " + next_q)                            
+                            my_cursor.execute("UPDATE players SET id_question = id_question + 1 WHERE ip = ?", (ip,))
 
                             server.boardcastMessageToClient(message=next_q, ip=ip)
 
@@ -87,4 +101,4 @@ def host_launch(question_amount, difficulty, theme, port):
 
 
 
-# print(host_launch(10))
+# print(host_launch(10)) 192.168.1.12  :  bombardillo crocodillo

@@ -152,21 +152,27 @@ class ia:
         str
             The evaluation score out of 4, where 4 is the highest score and 0 is the lowest.
         """
+
+        connection = sqlite3.connect("log.db")
+        cursor = connection.cursor()
         request = f"SELECT question FROM question_history WHERE id = ?"
-        self.cursor.execute(request, id_question)
-        question = self.cursor.fetchone()[0]
+        cursor.execute(request, (id_question,))
+        question = cursor.fetchone()
+        if question != None: 
+            question = question[0]
         request = f"SELECT answer FROM question_history WHERE id = ?"
-        self.cursor.execute(request, id_question)
-        ans = self.cursor.fetchone()[0]
+        cursor.execute(request, (id_question,))
+        ans = cursor.fetchone()
+        if ans != None: ans = ans[0]
         prompt = f"Est-ce que la réponse suivante est correcte: {answer}. par rapport à la question : {question} et ta reponse correct: {ans}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. revoie moi uniquement la note sur 4 uniquement où 4 est la meilleure note et 0 la pire, renvoie moi 0 si la réponse est incorrecte, 1 si c'est pas mal mais pas top, 2 si c'est bien mais pas parfait, 3 si c'est presque parfait, 4 si c'est parfait. revoie moi uniquement la note."
-        try:
-            response = self.client.models.generate_content(
-                model=self.model, contents=prompt)
-            response_text = response.candidates[0].content.parts[0].text
-            response_text = response_text.split("\-*-/")
-            return add_point(response_text[0], ip_player)
-        except Exception as e:
-            print(f"An error occurred in answer: {e}")
+        #try:
+        response = self.client.models.generate_content(
+            model=self.model, contents=prompt)
+        response_text = response.candidates[0].content.parts[0].text
+        response_text = response_text.split("\-*-/")
+        return add_point(response_text[0], ip_player)
+        #except Exception as e:
+        #    print(f"An error occurred in answer: {e}")
 
 
 

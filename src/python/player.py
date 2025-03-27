@@ -40,15 +40,29 @@ def add_point(point, ip):
     Raises:
         ValueError: If the point value cannot be converted to an integer.
     """
+
+    print(point)
+
+    my_connexion = sqlite3.connect("log.db")
+    cursor = my_connexion.cursor()
+
     score = 0
-    point = point.replace("\n", "")
+    if type(point) == str:
+        point = point.replace("\n", "")
     point = int(point)
-    request = f"""SELECT score FROM players WHERE ip = "{ip}";"""
-    cursor.execute(request)
-    score = cursor.fetchone()[0]
+    request = "SELECT score FROM players WHERE ip = ?"
+    cursor.execute(request, (ip,))
+
+    result = cursor.fetchone()
+    if result is None:
+        print(f"No player found with IP: {ip}") # Debugging message
+        result = [0]
+    print(result)
+    score = result[0]
+
     score += point
-    request = f"""UPDATE players SET score = {score} WHERE ip = "{ip}";"""
-    cursor.execute(request)
+    request = "UPDATE players SET score = ? WHERE ip = ?"
+    cursor.execute(request, (score, ip))
     my_connexion.commit()
     return score
         

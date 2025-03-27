@@ -82,7 +82,7 @@ class GameInit:
 
         # Insert the new player's information into the players table
         request = "INSERT OR IGNORE INTO players (ip, name, score, id_question) VALUES (?, ?, ?, ?)"
-        self.cursor.execute(request, (ip, name, score, 0))
+        self.cursor.execute(request, (ip, name, score, 1))
 
         # Commit the transaction to save the changes to the database
         self.my_connexion.commit()
