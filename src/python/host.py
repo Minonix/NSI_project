@@ -28,7 +28,7 @@ def host_launch(question_amount, difficulty, theme, port):
                 time.sleep(0.1)
                 game.ai.next_question()
 
-        thread = threading.Thread(target=create_questions_serie(question_amount))
+        thread = threading.Thread(target=create_questions_serie, args=(question_amount))
         thread.start()
         # create_questions_serie(n)
         # print("demarrage du serveur")
@@ -79,8 +79,8 @@ def host_launch(question_amount, difficulty, theme, port):
 
 
 
-                    my_connexion.commit()
-                    my_connexion.close()
+        my_connexion.commit()
+        my_connexion.close()
 
     except Exception as e:
         print(f"Erreur: {e}")
