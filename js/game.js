@@ -99,6 +99,16 @@ document.addEventListener('DOMContentLoaded', function () {
             const msg = document.getElementById('reponse').value;
             console.log("Réponse envoyée :", msg);
 
+            const button = this;
+
+            // Ajouter la classe pour l'animation
+            button.classList.add('animate');
+
+            // Supprimer la classe après l'animation pour pouvoir la rejouer
+            setTimeout(() => {
+                button.classList.remove('animate');
+            }, 1000); // Durée de l'animation
+
             fetch(`http://127.0.0.1:5000/sendmessage?msg=${encodeURIComponent(msg)}`, {
                 method: 'GET',
             })
