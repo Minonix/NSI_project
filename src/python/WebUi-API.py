@@ -41,7 +41,7 @@ def api_host():
     theme : The Subject of the question
     '''
 
-    #os.remove("log.db")
+    os.remove("log.db")
 
     data = request.json
     num = data.get("number", "1")

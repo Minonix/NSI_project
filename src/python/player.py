@@ -1,7 +1,6 @@
 import sqlite3
 
-my_connexion = sqlite3.connect("log.db")
-cursor = my_connexion.cursor()
+
 class player:
     """
     Represents a player with an ID, name, and score.
