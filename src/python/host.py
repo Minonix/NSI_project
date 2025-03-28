@@ -96,7 +96,3 @@ def host_launch(question_amount, difficulty, theme, port):
     except Exception as e:
         print(f"Erreur in server logic: {e}")
     return "error"
-
-
-
-# print(host_launch(10)) 192.168.1.12  :  bombardillo crocodillo
