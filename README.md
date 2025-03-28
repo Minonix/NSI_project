@@ -36,7 +36,7 @@ Prométhée est une application web interactive permettant de participer à des 
 
 3. Lancez le serveur Flask :
    ```bash
-   python src/python/WebUi-API.py
+   python src/python/Main.py
    ```
 
 4. Ouvrez `index.html` dans votre navigateur pour commencer.
