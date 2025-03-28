@@ -152,6 +152,7 @@ class Server():
         renvoie sous forme de listes tout les messages recus (stockées dans recievedDataFilePATH) puis les effaces
         '''
         global recievedDataFilePATH
+        
         with open(recievedDataFilePATH, mode="r") as f:
             lines = f.readlines()
         with open(recievedDataFilePATH, mode="w") as f:

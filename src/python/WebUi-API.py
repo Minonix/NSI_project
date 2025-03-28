@@ -41,7 +41,8 @@ def api_host():
     theme : The Subject of the question
     '''
 
-    os.remove("log.db")
+    try : os.remove("log.db")
+    except  : print("il n'y a pas de fichier log.db")
 
     data = request.json
     num = data.get("number", "1")

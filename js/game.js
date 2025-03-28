@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const compteurButton = document.getElementById('compteur');
     const questionElement = document.querySelector('.question');
     const loadingSpinner = document.getElementById('loading-spinner'); // Récupérer la roue de chargement
+    const pointsElement = document.getElementById('points'); // Élément pour afficher les points
+    const responseInput = document.getElementById('reponse'); // Boîte où le joueur écrit sa réponse
     const nbQuestion = parseInt(sessionStorage.getItem('nbQuestion'), 10);
     let compteur = 1;
 
@@ -38,16 +40,18 @@ document.addEventListener('DOMContentLoaded', function () {
         if (skipButton) skipButton.disabled = false;
     }
 
-    // Fonction pour charger une question
-    async function fetchQuestion() {
+    // Fonction pour charger une question et mettre à jour les points
+    async function fetchQuestionAndScore() {
         showLoadingSpinner(); // Afficher la roue de chargement pendant la récupération
         try {
             const response = await fetch('http://127.0.0.1:5000/waitForMessage', { method: 'GET' });
             const data = await response.json();
-            return data.message;
+
+            // Retourner la question et le score
+            return { question: data.message, score: data.score };
         } catch (error) {
             console.error('Erreur lors de la récupération de la question :', error);
-            return "Erreur lors du chargement de la question.";
+            return { question: "Erreur lors du chargement de la question.", score: 0 };
         } finally {
             hideLoadingSpinner(); // Masquer la roue de chargement une fois la récupération terminée
         }
@@ -56,6 +60,16 @@ document.addEventListener('DOMContentLoaded', function () {
     // Fonction pour afficher la question actuelle
     function displayQuestion(question) {
         questionElement.textContent = question;
+    }
+
+    // Fonction pour mettre à jour les points
+    function updatePoints(score) {
+        pointsElement.textContent = score;
+    }
+
+    // Fonction pour vider la boîte de réponse
+    function clearResponseBox() {
+        responseInput.value = ''; // Réinitialiser la valeur de la boîte de réponse
     }
 
     // Fonction pour gérer la logique de la prochaine question
@@ -68,9 +82,13 @@ document.addEventListener('DOMContentLoaded', function () {
         // Désactiver les boutons pendant le chargement
         disableButtons();
 
-        // Charger et afficher la question
-        const question = await fetchQuestion();
+        // Charger la question et le score
+        const { question, score } = await fetchQuestionAndScore();
         displayQuestion(question);
+        updatePoints(score);
+
+        // Vider la boîte de réponse
+        clearResponseBox();
 
         // Activer les boutons une fois la question affichée
         enableButtons();
@@ -83,8 +101,9 @@ document.addEventListener('DOMContentLoaded', function () {
     async function initGame() {
         showLoadingSpinner(); // Afficher la roue de chargement au début
 
-        const firstQuestion = await fetchQuestion();
-        displayQuestion(firstQuestion); // Afficher immédiatement la première question
+        const { question, score } = await fetchQuestionAndScore();
+        displayQuestion(question); // Afficher immédiatement la première question
+        updatePoints(score); // Mettre à jour les points
 
         compteurButton.textContent = `${compteur} / ${nbQuestion}`;
         
@@ -96,18 +115,8 @@ document.addEventListener('DOMContentLoaded', function () {
         reponseButton.addEventListener('click', async function (event) {
             event.preventDefault();
 
-            const msg = document.getElementById('reponse').value;
+            const msg = responseInput.value; // Récupérer la réponse du joueur
             console.log("Réponse envoyée :", msg);
-
-            const button = this;
-
-            // Ajouter la classe pour l'animation
-            button.classList.add('animate');
-
-            // Supprimer la classe après l'animation pour pouvoir la rejouer
-            setTimeout(() => {
-                button.classList.remove('animate');
-            }, 1000); // Durée de l'animation
 
             fetch(`http://127.0.0.1:5000/sendmessage?msg=${encodeURIComponent(msg)}`, {
                 method: 'GET',
