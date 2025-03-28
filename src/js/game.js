@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // }
 
         compteurButton.textContent = `${compteur} / ${nbQuestion}`;
-        
+
         hideLoadingSpinner(); // Masquer la roue de chargement une fois la première question chargée
     }
 
@@ -120,6 +120,17 @@ document.addEventListener('DOMContentLoaded', function () {
     if (reponseButton) {
         reponseButton.addEventListener('click', async function (event) {
             event.preventDefault();
+
+            const button = this;
+            const icon = button.querySelector('.icon');
+
+            // Ajouter la classe pour l'animation
+            button.classList.add('animate');
+
+            // Supprimer la classe après l'animation pour pouvoir la rejouer
+            setTimeout(() => {
+                button.classList.remove('animate');
+            }, 1000); // Durée de l'animation
 
             const msg = responseInput.value; // Récupérer la réponse du joueur
             console.log("Réponse envoyée :", msg);
