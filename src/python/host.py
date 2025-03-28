@@ -86,6 +86,8 @@ def host_launch(question_amount, difficulty, theme, port):
                             my_cursor.execute("UPDATE players SET id_question = id_question + 1 WHERE ip = ?", (ip,))
 
                             server.boardcastMessageToClient(message=next_q, ip=ip)
+                            print("send score "+ score+" to " + ip)
+                            server.boardcastMessageToClient(message=str(score), ip=ip)
 
 
 

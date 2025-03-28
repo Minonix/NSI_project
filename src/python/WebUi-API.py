@@ -98,7 +98,8 @@ def api_getNewMessages():
     while not client_instance.hasRecievedNewData():
         time.sleep(0.5)
     data = client_instance.getRecievedData()
-    return jsonify({"message": data[0]})
+    
+    return jsonify({"message": data[0], "score" : data[1]})
 
 @app.route('/getLeaderboard')
 def api_getLeaderboard():
