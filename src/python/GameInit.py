@@ -54,11 +54,13 @@ class GameInit:
         players = self.cursor.fetchall()  # Fetch all results
         for i in range(0, len(players)):
             if (i!=0): rvalue+=","
-            player = players[0]
-            if i<=8:
-                rvalue += f"{i}/{player[1]}:{player[2]}"
-            elif player[0] == ip:
-                rvalue += f"{i}/{player[1]}:{player[2]}"
+            player = players[i]
+
+            if player[1] != "DEFAULT":
+                if i<=8:
+                    rvalue += f"{i}/{player[1]}:{player[2]}"
+                elif player[0] == ip:
+                    rvalue += f"{i}/{player[1]}:{player[2]}"
         return rvalue
 
 
