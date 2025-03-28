@@ -114,7 +114,7 @@ class ia:
         str
             The generated question and its answer, or None if an error occurs.
         """
-        prompt = f"Vous êtes un générateur de questions pédagogiques. Créez une question sur le thème suivant : {self.theme}. Les questions doivent être adaptées à un niveau de difficulté de [1-4], où 1 signifie facile et 4 très difficile. Assurez-vous que les questions sont variées et couvrent différents aspects du thème. Les informations doivent être vérifiables à partir de sources fiables, mais ne doivent pas être explicitement citées dans la question. Thème : {self.theme} Niveau de difficulté : {self.difficulty} Je veux que vous renvoyiez uniquement la question et la réponse, la question ne doit pas etre trop longue. tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse et n'utilise pas de Markdown."
+        prompt = f"Vous êtes un générateur de questions pédagogiques. Créez une question sur le thème suivant : {self.theme}. Les questions doivent être adaptées à un niveau de difficulté de [1-4], où 1 signifie facile et 4 très difficile. Assurez-vous que les questions sont variées et couvrent différents aspects du thème. Les informations doivent être vérifiables à partir de sources fiables, mais ne doivent pas être explicitement citées dans la question. Thème : {self.theme} Niveau de difficulté : {self.difficulty} Je veux que vous renvoyiez uniquement la question et la réponse. tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse."
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt
@@ -219,7 +219,7 @@ class ia:
         cursor.execute(request, (id_question,))
         ans = cursor.fetchone()
         if ans != None: ans = ans[0]
-        prompt = f"Est-ce que la réponse suivante est correcte: {answer}. par rapport à la question : {question} et ta reponse correct: {ans}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. revoie moi uniquement la note sur 4 uniquement où 4 est la meilleure note et 0 la pire, renvoie moi 0 si la réponse est incorrecte, 1 si c'est pas mal mais pas top, 2 si c'est bien mais pas parfait, 3 si c'est presque parfait, 4 si c'est parfait, assure toi de la pertinence de la réponse du joueur afin de créer une correction précise. revoie moi uniquement la note."
+        prompt = f"Est-ce que la réponse suivante est correcte: {answer}. par rapport à la question : {question} et ta reponse correct: {ans}, tu vas devoir mettre le symbole \-*-/ pour séparer la réponse et la réponse correcte. revoie moi uniquement la note sur 4 uniquement où 4 est la meilleure note et 0 la pire, renvoie moi 0 si la réponse est incorrecte, 1 si c'est pas mal mais pas top, 2 si c'est bien mais pas parfait, 3 si c'est presque parfait, 4 si c'est parfait. revoie moi uniquement la note."
         #try:
         response = self.client.models.generate_content(
             model=self.model, contents=prompt)

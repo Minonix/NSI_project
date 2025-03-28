@@ -41,10 +41,10 @@ def api_host():
     theme : The Subject of the question
     '''
 
-    try : 
+    try:
+        print('log.db remove') 
         os.remove("log.db")
-        print('os remove')
-    except  : print("il n'y a pas de fichier log.db")
+    except: print('probleme lors de la suppression de log.db')
 
     data = request.json
     num = data.get("number", "1")
@@ -101,10 +101,8 @@ def api_getNewMessages():
     while not client_instance.hasRecievedNewData():
         time.sleep(0.5)
     data = client_instance.getRecievedData()
-    try:
-        return jsonify({"message": data[0].strip('\n'), "score" : data[1]})
-    except:
-        return jsonify({"message": data[0].strip('\n'), "score":None})
+    
+    return jsonify({"message": data[0], "score" : data[1]})
 
 @app.route('/getLeaderboard')
 def api_getLeaderboard():
@@ -112,15 +110,11 @@ def api_getLeaderboard():
         pass
     data = client_instance.getRecievedData()
     # "1/username1:score,username2:score,ect..."
-    data = data.split(",")
+    data = data[0].split(",")
     dico = {}
     for i in data:
         dico.update({i.split('/')[0]: f"{i.split('/')[1].split(':')[0]} : {i.split('/')[1].split(':')[1]}"})
     return jsonify(dico)
-
-@app.route('/quit', methods=['GET'])
-def api_quit():
-    exit()
 
 # MISC
 
