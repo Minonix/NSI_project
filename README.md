@@ -45,6 +45,8 @@ Prométhée est une application web interactive permettant de participer à des 
 
 - **Clément Martini**
 - **Nathan Kadoum**
+- **Bastien Faugier**
+- **Ewan Varin**
 
 ## Licence
 
