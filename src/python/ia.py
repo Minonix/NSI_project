@@ -114,7 +114,7 @@ class ia:
         str
             The generated question and its answer, or None if an error occurs.
         """
-        prompt = f"Vous êtes un générateur de questions pédagogiques. Créez une question sur le thème suivant : {self.theme}. Les questions doivent être adaptées à un niveau de difficulté de [1-4], où 1 signifie facile et 4 très difficile. Assurez-vous que les questions sont variées et couvrent différents aspects du thème. Les informations doivent être vérifiables à partir de sources fiables, mais ne doivent pas être explicitement citées dans la question. Thème : {self.theme} Niveau de difficulté : {self.difficulty} Je veux que vous renvoyiez uniquement la question et la réponse. tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse."
+        prompt = f"Vous êtes un générateur de questions pédagogiques. Créez une question sur le thème suivant : {self.theme}. Les questions doivent être adaptées à un niveau de difficulté de [1-4], où 1 signifie facile et 4 très difficile. Assurez-vous que les questions sont variées et couvrent différents aspects du thème. Les informations doivent être vérifiables à partir de sources fiables, mais ne doivent pas être explicitement citées dans la question. Thème : {self.theme} Niveau de difficulté : {self.difficulty} Je veux que vous renvoyiez uniquement la question et la réponse, la question ne doit pas etre trop longue. tu vas devoir mettre le symbole \-*-/ pour séparer la question et la réponse et n'utilise pas de Markdown."
         try:
             response = self.client.models.generate_content(
                 model=self.model, contents=prompt
