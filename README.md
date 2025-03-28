@@ -12,14 +12,14 @@ Prométhée est une application web interactive permettant de participer à des 
 ## Technologies Utilisées
 
 - **Frontend** : HTML, CSS (SCSS), JavaScript.
-- **Backend** : Python (Flask, Twisted), SQLite.
+- **Backend** : Python (Flask, Twisted, google-genai), SQLite.
 - **IA** : Génération de contenu basée sur des modèles d'IA.
 
 ## Installation
 
 ### Exécution sous forme de `.exe`
 
-- Une version exécutable sera fournie. Il suffira de lancer le fichier `.exe` pour démarrer le projet.
+- Une version exécutable sera fournie ulterieurment. Il suffira de lancer le fichier `.exe` pour démarrer le projet.
 
 ### Exécution via les sources
 
@@ -44,6 +44,7 @@ Prométhée est une application web interactive permettant de participer à des 
 ## Auteurs
 
 - **Clément Martini**
+- **Nathan Kadoum**
 
 ## Licence
 
