@@ -5,7 +5,7 @@ import os
 
 
 tmp = None #used to send the username on first connection
-recievedDataFilePATHClient = "client/data.tmp"
+recievedDataFilePATHClient = "src/client/data.tmp"
 
 class Client() :
     

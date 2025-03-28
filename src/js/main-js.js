@@ -6,11 +6,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const lunchContainer = document.getElementById("lunch-Form");
 
 
-    try {
-        fetch('http://127.0.0.1:5000/quit', { method: 'GET' });
-    } catch (error) {
-        console.log("erreur : ", error);
-    }
+    // try {
+    //     fetch('http://127.0.0.1:5000/quit', { method: 'GET' });
+    // } catch (error) {
+    //     console.log("erreur : ", error);
+    // }
 
 
 

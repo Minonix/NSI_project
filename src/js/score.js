@@ -9,7 +9,11 @@ document.addEventListener('DOMContentLoaded', function () {
         // Parcourir les données et créer des lignes pour chaque entrée
         Object.entries(data).forEach(([key, value], index) => {
             // Séparer le pseudo et le score
-            const [pseudo, score] = value.split(' : ');
+            const a = value.split(':')    ;
+            pseudo = a[0];
+            score = a[1];
+
+            
 
             // Créer une nouvelle ligne
             const row = document.createElement('tr');

@@ -5,7 +5,7 @@ import threading
 import os
 import encoding
 
-recievedDataFilePATH = "server/data.tmp"
+recievedDataFilePATH = "src/server/data.tmp"
 
 class Server():
     """

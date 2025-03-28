@@ -2,7 +2,7 @@ from twisted_client import Client
 import threading
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from GameInit import GameInit
+import GameInit
 import encoding
 import host as hst
 import os
@@ -13,8 +13,8 @@ import twisted_server #replace this with the file with bastos server logic
 app = Flask(__name__)
 CORS(app)
 
-index = os.path.abspath("../index.html") #TODO: rajouter le '../../' lors de la fabrication de la version de prod
-webbrowser.open(f"file://{index}")
+index = os.path.abspath("src/index.html") #TODO: rajouter le '../../' lors de la fabrication de la version de prod
+# webbrowser.open(f"file://{index}")
 
 # GLOBALs
 PORT = 22222
@@ -107,14 +107,40 @@ def api_getNewMessages():
 
 @app.route('/getLeaderboard', methods=['GET'])
 def api_getLeaderboard():
+    # Attendre que de nouvelles données soient disponibles
     while not client_instance.hasRecievedNewData():
         pass
+
+    # Récupérer les données
     data = client_instance.getRecievedData()
-    # "1/username1:score,username2:score,ect..."
-    data = data[0].split(",")
+    if not data or len(data) == 0:
+        return jsonify({"error": "Aucune donnée reçue"}), 400
+
+    # Diviser les données en une liste
+    try:
+        data = data[0].split(",")
+    except Exception as e:
+        print(f"Erreur lors du traitement des données reçues : {e}")
+        return jsonify({"error": "Données mal formatées"}), 500
+
     dico = {}
+
+    # Parcourir chaque entrée et construire le dictionnaire
     for i in data:
-        dico.update({i.split('/')[0]: f"{i.split('/')[1].split(':')[0]} : {i.split('/')[1].split(':')[1]}"})
+        
+        print("data : ",i)
+        try:
+            # Vérifier que la chaîne contient un `/` et un `:`
+            if '/' in i:
+                parts = i.split('/')
+                print(parts)
+                dico.update({parts[0]: parts[1]})
+                    
+            else:
+                print(f"Entrée mal formatée ignorée : {i}")
+        except Exception as e:
+            print(f"Erreur lors du traitement de l'entrée '{i}': {e}")
+
     return jsonify(dico)
 
 # MISC

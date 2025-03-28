@@ -76,18 +76,22 @@ def getLeaderboard(ip):
         exemple : "1/username1:score,username2:score,ect..."
         """
         rvalue = ""
-        self.cursor.execute("SELECT ip, name, score FROM players ORDER BY score DESC")
-        players = self.cursor.fetchall()  # Fetch all results
+        connection = sqlite3.connect("log.db")
+        cursor = connection.cursor()
+        cursor.execute("SELECT ip, name, score FROM players ORDER BY score DESC")
+        players = cursor.fetchall()  # Fetch all results
         for i in range(0, len(players)):
             if (i!=0): rvalue+=","
             player = players[i]
 
             if player[1] != "DEFAULT":
                 if i<=8:
-                    rvalue += f"{i}/{player[1]}:{player[2]}"
+                    rvalue += f"{i}/{player[1].strip('\n')}:{player[2]}"
                 elif player[0] == ip:
-                    rvalue += f"{i}/{player[1]}:{player[2]}"
+                    # This line of code is concatenating a formatted string to the `rvalue` variable.
+                    # Here's a breakdown of the string formatting:
+                    rvalue += f"{i}µ{player[1]} : {player[2]}"
 
-        #while True: print(rvalue)
+        print(rvalue)
         return rvalue
 
