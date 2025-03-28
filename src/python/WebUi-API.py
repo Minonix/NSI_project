@@ -118,17 +118,7 @@ def api_getLeaderboard():
 
 @app.route('/quit')
 def api_quit():
-    global client_instance
-    main_thread = threading.main_thread()
-    for thread in threading.enumerate():
-        if thread is not main_thread:
-            print(f"try to stop thread: {thread.name}")
-            # Try to stop
-            if hasattr(thread, "stop"):
-                thread.stop()
-                
-    client_instance = None
-    main_thread.stop()
+    exit()
 
 # MISC
 
