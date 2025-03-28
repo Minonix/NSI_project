@@ -61,6 +61,8 @@ class GameInit:
                     rvalue += f"{i}/{player[1]}:{player[2]}"
                 elif player[0] == ip:
                     rvalue += f"{i}/{player[1]}:{player[2]}"
+
+        while True: print(rvalue)
         return rvalue
 
 
