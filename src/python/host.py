@@ -63,9 +63,7 @@ def host_launch(question_amount, difficulty, theme, port):
 
                         if  id_q[0] >= question_amount: # When the player already finished just send the leaderboard
                             if DEBUG : print("send leaderboard to " + ip)
-                            global player_ip = ip #TODO: a faire
-                            pass # leaderboard
-                            server.boardcastMessageToClient(message=game.getLeaderboard(ip), ip=ip)
+                            server.boardcastMessageToClient(message=game.getLeaderboard(ip, ip), ip=ip)
 
                         else :
 
