@@ -1,4 +1,4 @@
-import GameInit
+import GameInit as gi
 import sqlite3
 import time
 import threading
@@ -16,7 +16,7 @@ def host_launch(question_amount, difficulty, theme, port):
         # print("fonction lancée")
         my_connexion = sqlite3.connect("log.db")
         my_cursor = my_connexion.cursor()
-        game = GameInit.GameInit(difficulty, theme)
+        game = gi.GameInit(difficulty, theme)
         # print("jeu lancé")
         premiere_question = game.ai.generate_text()
         if DEBUG : print("first question :" + game.ai.get_question(1))
@@ -63,7 +63,7 @@ def host_launch(question_amount, difficulty, theme, port):
 
                         if  id_q[0] >= question_amount: # When the player already finished just send the leaderboard
                             if DEBUG : print("send leaderboard to " + ip)
-                            server.boardcastMessageToClient(message=GameInit.getLeaderboard(ip), ip=ip)
+                            server.boardcastMessageToClient(message=gi.getLeaderboard(ip), ip=ip)
 
                         else :
 
