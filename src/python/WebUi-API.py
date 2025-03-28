@@ -99,8 +99,10 @@ def api_getNewMessages():
     while not client_instance.hasRecievedNewData():
         time.sleep(0.5)
     data = client_instance.getRecievedData()
-    
-    return jsonify({"message": data[0], "score" : data[1]})
+    try:
+        return jsonify({"message": data[0].strip('\n'), "score" : data[1]})
+    except:
+        return jsonify({"message": data[0].strip('\n'), "score":None})
 
 @app.route('/getLeaderboard')
 def api_getLeaderboard():
@@ -116,6 +118,7 @@ def api_getLeaderboard():
 
 @app.route('/quit')
 def api_quit():
+    global client_instance
     main_thread = threading.main_thread()
     for thread in threading.enumerate():
         if thread is not main_thread:
@@ -123,6 +126,8 @@ def api_quit():
             # Try to stop
             if hasattr(thread, "stop"):
                 thread.stop()
+                
+    client_instance = None
     main_thread.stop()
 
 # MISC
