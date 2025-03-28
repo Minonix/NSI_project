@@ -41,7 +41,9 @@ def api_host():
     theme : The Subject of the question
     '''
 
-    try : os.remove("log.db")
+    try : 
+        os.remove("log.db")
+        print('os remove')
     except  : print("il n'y a pas de fichier log.db")
 
     data = request.json
@@ -116,7 +118,7 @@ def api_getLeaderboard():
         dico.update({i.split('/')[0]: f"{i.split('/')[1].split(':')[0]} : {i.split('/')[1].split(':')[1]}"})
     return jsonify(dico)
 
-@app.route('/quit')
+@app.route('/quit', methods=['GET'])
 def api_quit():
     global client_instance
     main_thread = threading.main_thread()

@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (theme) boxTheme.textContent = theme;
     if (code) boxCode.textContent = code;
+    compteurButton.textContent = `1 / ${nbQuestion}`;
+    // updatePoints(0)
 
     // Fonction pour afficher la roue de chargement
     function showLoadingSpinner() {
@@ -85,8 +87,9 @@ document.addEventListener('DOMContentLoaded', function () {
         // Charger la question et le score
         const { question, score } = await fetchQuestionAndScore();
         displayQuestion(question);
-        updatePoints(score);
-
+        // if (score =! None) {
+        //     updatePoints(score);
+        // }
         // Vider la boîte de réponse
         clearResponseBox();
 
@@ -103,7 +106,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const { question, score } = await fetchQuestionAndScore();
         displayQuestion(question); // Afficher immédiatement la première question
-        updatePoints(score); // Mettre à jour les points
+
+        // if (score =! None) {
+        //     updatePoints(score);
+        // }
 
         compteurButton.textContent = `${compteur} / ${nbQuestion}`;
         
@@ -144,6 +150,19 @@ document.addEventListener('DOMContentLoaded', function () {
             event.preventDefault();
             compteur += 1;
             await nextQuestion(); // Afficher la prochaine question
+        });
+    }
+
+    if (leaveButton) {
+        leaveButton.addEventListener('click', function () {
+            console.log('Fermeture de la fenêtre');
+            fetch('http://127.0.0.1:5000/quit', { method: 'GET' })
+                .then(() => {
+                    window.close(); // Fermer la fenêtre après avoir envoyé la requête
+                })
+                .catch(error => {
+                    console.error('Erreur lors de la fermeture :', error);
+                });
         });
     }
 
