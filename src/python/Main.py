@@ -13,7 +13,7 @@ import twisted_server #replace this with the file with bastos server logic
 app = Flask(__name__)
 CORS(app)
 
-index = os.path.abspath("sources/index.html") #TODO: rajouter le '../../' lors de la fabrication de la version de prod
+index = os.path.abspath("../index.html") #TODO: rajouter le '../../' lors de la fabrication de la version de prod
 webbrowser.open(f"file://{index}")
 
 # GLOBALs
