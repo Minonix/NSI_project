@@ -16,9 +16,6 @@ def host_launch(question_amount, difficulty, theme, port):
         # print("fonction lancée")
         my_connexion = sqlite3.connect("log.db")
         my_cursor = my_connexion.cursor()
-        # tester si remplacer la connexion à la db par my_connexion = sqlite3.connect("log.db", check_same_thread=False) peut parer au pb de port
-        
-        
         game = GameInit.GameInit(difficulty, theme)
         # print("jeu lancé")
         premiere_question = game.ai.generate_text()
@@ -28,10 +25,10 @@ def host_launch(question_amount, difficulty, theme, port):
             if DEBUG : print("create question thread started")
             n = n - 1 #on enleve la première question
             for i in range(0, n):
-                time.sleep(0.1)
+                time.sleep(1)
                 game.ai.next_question()
 
-        thread = threading.Thread(target=create_questions_serie, args=(question_amount))
+        thread = threading.Thread(target=create_questions_serie(question_amount))
         thread.start()
         # create_questions_serie(n)
         # print("demarrage du serveur")
@@ -70,24 +67,34 @@ def host_launch(question_amount, difficulty, theme, port):
                             server.boardcastMessageToClient(message=game.getLeaderboard(ip), ip=ip)
 
                         else :
-                            if DEBUG : print(f"answer from : {ip} : {msg}")
+
+                            # TODO fix -> Erreur: Error binding parameter 1: type 'tuple' is not supported
+                            # either in ai answer or player add point
+                            # add player seems to not add new correctly 
+                            score = 0 #unused for now
                             if (msg!="None"):
-                                game.ai.answer(msg ,ip, id_q) # send answer
+                                score = game.ai.answer(msg ,ip, id_q[0]) # send answer
 
                             #get next question & change player id_question
-                            next_q = game.ai.get_question(id_q+1)
-                            my_cursor.execute("UPDATE players SET id_question = id_question + 1 WHERE ip = ?", (ip))
+                            next_q = None
+                            print("getting next queston")
+                            while next_q == None:
+                                time.sleep(1)
+                                next_q = game.ai.get_question(id_q[0]+1)
+
+                            if DEBUG : print("next q : " + next_q)                            
+                            my_cursor.execute("UPDATE players SET id_question = id_question + 1 WHERE ip = ?", (ip,))
 
                             server.boardcastMessageToClient(message=next_q, ip=ip)
 
 
 
-        my_connexion.commit()
+                    my_connexion.commit()
 
     except Exception as e:
-        print(f"Erreur: {e}")
+        print(f"Erreur in server logic: {e}")
     return "error"
 
 
 
-# print(host_launch(10))
+# print(host_launch(10)) 192.168.1.12  :  bombardillo crocodillo

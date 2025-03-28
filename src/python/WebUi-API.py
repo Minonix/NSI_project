@@ -41,6 +41,8 @@ def api_host():
     theme : The Subject of the question
     '''
 
+    os.remove("log.db")
+
     data = request.json
     num = data.get("number", "1")
     dif = data.get("difficulty", "1")
@@ -113,7 +115,6 @@ def api_getLeaderboard():
 # MISC
 
 def host(username):
-
     threading.Thread(target=join, args=(username, getLanConnectionCode()), daemon=True).start()
 
 def join(username, code): #both as str
@@ -127,3 +128,4 @@ def sendToServer(msg):
 
 if __name__ == '__main__':
     app.run(debug=True)
+    

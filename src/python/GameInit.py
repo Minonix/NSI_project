@@ -1,5 +1,4 @@
 from ia import *
-from player import *
 from twisted_client import *
 from twisted_server import *
 import sqlite3
@@ -15,12 +14,20 @@ class GameInit:
         Attributes:
         ai (object): The AI object initialized with the given model, difficulty, and theme.
         state (str): The current state of the game, initialized to "in game".
+        my_connexion (sqlite3.Connection): The connection to the SQLite database.
+        cursor (sqlite3.Cursor): The cursor object to execute SQL commands.
         """
         # Initialize the AI with the given model, difficulty, and theme
         self.ai = self.IA("gemini-2.0-flash", difficulty, thema)
 
         # Set the initial state of the game to "in game"
         self.state = "in game"
+
+        # Establish a connection to the SQLite database
+        self.my_connexion = sqlite3.connect("log.db")
+
+        # Create a cursor object to execute SQL commands
+        self.cursor = self.my_connexion.cursor()
         
     def IA(self, model, difficulty, thema):
         """
@@ -42,10 +49,8 @@ class GameInit:
         return a str of the top 8 players
         exemple : "1/username1:score,username2:score,ect..."
         """
-        my_connexion = sqlite3.connect("log.db")
-        cursor = my_connexion.cursor()
         rvalue = ""
-        cursor.execute("SELECT ip, name, score FROM players ORDER BY score DESC")
+        self.cursor.execute("SELECT ip, name, score FROM players ORDER BY score DESC")
         players = self.cursor.fetchall()  # Fetch all results
         for i in range(0, len(players)):
             if (i!=0): rvalue+=","
@@ -54,8 +59,6 @@ class GameInit:
                 rvalue += f"{i}/{player[1]}:{player[2]}"
             elif player[0] == ip:
                 rvalue += f"{i}/{player[1]}:{player[2]}"
-        my_connexion.commit()
-        # my_connexion.close()
         return rvalue
 
 
@@ -71,19 +74,16 @@ class GameInit:
         Returns:s
         None
         """
-        my_connexion = sqlite3.connect("log.db")
-        cursor = my_connexion.cursor()
         score = 0
         # Create the players table if it does not exist
         request = "CREATE TABLE IF NOT EXISTS players (ip PRIMARY KEY, name TEXT, score INTEGER, id_question INTEGER)"
-        cursor.execute(request)
+        self.cursor.execute(request)
 
         # Insert the new player's information into the players table
         request = "INSERT OR IGNORE INTO players (ip, name, score, id_question) VALUES (?, ?, ?, ?)"
-        cursor.execute(request, (ip, name, score, 0))
+        self.cursor.execute(request, (ip, name, score, 1))
 
         # Commit the transaction to save the changes to the database
-        my_connexion.commit()
-        # self.my_connexion.close()
+        self.my_connexion.commit()
     
 
