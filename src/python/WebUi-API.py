@@ -2,12 +2,13 @@ from twisted_client import Client
 import threading
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+from GameInit import GameInit
 import encoding
 import host as hst
 import os
 import webbrowser
 import time
-import twisted_server #replace this with the file with bastos server logic
+import twisted_server #replace this with the file with bastos server logic  
 
 app = Flask(__name__)
 CORS(app)
@@ -104,7 +105,7 @@ def api_getNewMessages():
     
     return jsonify({"message": data[0], "score" : data[1]})
 
-@app.route('/getLeaderboard')
+@app.route('/getLeaderboard', methods=['GET'])
 def api_getLeaderboard():
     while not client_instance.hasRecievedNewData():
         pass
@@ -132,4 +133,4 @@ def sendToServer(msg):
 
 if __name__ == '__main__':
     app.run(debug=True)
-    
+
