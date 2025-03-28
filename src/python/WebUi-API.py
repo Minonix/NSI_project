@@ -113,6 +113,17 @@ def api_getLeaderboard():
         dico.update({i.split('/')[0]: f"{i.split('/')[1].split(':')[0]} : {i.split('/')[1].split(':')[1]}"})
     return jsonify(dico)
 
+@app.route('/quit')
+def api_quit():
+    main_thread = threading.main_thread()
+    for thread in threading.enumerate():
+        if thread is not main_thread:
+            print(f"try to stop thread: {thread.name}")
+            # Try to stop
+            if hasattr(thread, "stop"):
+                thread.stop()
+    main_thread.stop()
+
 # MISC
 
 def host(username):
