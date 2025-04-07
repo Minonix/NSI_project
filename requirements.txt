@@ -1,6 +1,6 @@
-sFlask==2.3.2
-Twisted==22.10.0
-google-genai==0.1.0
-sqlite3==3.36.0
-requests==2.31.0
-numpy==1.26.0
+Flask
+Twisted
+google-genai
+requests
+numpy
+flask-cors     # Ajouté pour gérer les CORS
