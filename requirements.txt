@@ -3,4 +3,5 @@ Twisted
 google-genai
 requests
 numpy
+python-dotenv
 flask-cors     # Ajouté pour gérer les CORS
