@@ -73,6 +73,8 @@ def host_launch(question_amount, difficulty, theme, port):
                             score = 0 #unused for now
                             if (msg!="None"):
                                 score = game.ai.answer(msg ,ip, id_q[0]) # send answer
+                            else :
+                                score = game.ai.answer("aucune reponse" ,ip, id_q[0]) # send answer
 
                             #get next question & change player id_question
                             next_q = None
@@ -81,7 +83,7 @@ def host_launch(question_amount, difficulty, theme, port):
                                 time.sleep(1)
                                 next_q = game.ai.get_question(id_q[0]+1)
 
-                            if DEBUG : print("next q : " + next_q)                            
+                            if DEBUG : print("next q : " + next_q)
                             my_cursor.execute("UPDATE players SET id_question = id_question + 1 WHERE ip = ?", (ip,))
 
                             server.boardcastMessageToClient(message=next_q, ip=ip)

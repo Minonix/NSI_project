@@ -14,7 +14,7 @@ app = Flask(__name__)
 CORS(app)
 
 index = os.path.abspath("src/index.html") #TODO: rajouter le '../../' lors de la fabrication de la version de prod
-# webbrowser.open(f"file://{index}")
+webbrowser.open(f"file://{index}")
 
 # GLOBALs
 PORT = 22222
@@ -102,7 +102,7 @@ def api_getNewMessages():
     while not client_instance.hasRecievedNewData():
         time.sleep(0.5)
     data = client_instance.getRecievedData()
-    
+
     return jsonify({"message": data[0], "score" : data[1]})
 
 @app.route('/getLeaderboard', methods=['GET'])
